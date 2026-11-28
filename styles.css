@@ -18,6 +18,10 @@
   --maker-soft: #ecfdf5;
   --maker-border: #a7f3d0;
 
+  --drone-primary: #0284c7;
+  --drone-soft: #f0f9ff;
+  --drone-border: #bae6fd;
+
   --roadmap-primary: #7c3aed;
   --roadmap-soft: #f5f3ff;
 
@@ -333,6 +337,7 @@ a {
 .card-blue { border-left-color: var(--ct-primary); }
 .card-orange { border-left-color: var(--coding-primary); transform: translateX(14px); }
 .card-green { border-left-color: var(--maker-primary); }
+.card-cyan { border-left-color: var(--drone-primary); transform: translateX(14px); }
 
 .fc-icon {
   font-size: 2rem;
@@ -352,6 +357,7 @@ a {
 .section-ct { background: #fff; }
 .section-coding { background: #fffaf5; }
 .section-maker { background: #fff; }
+.section-drone { background: #f0f9ff; }
 .section-roadmap { background: #f8fafc; }
 
 .section-header {
@@ -372,6 +378,7 @@ a {
 .badge-ct { background: var(--ct-soft); color: var(--ct-primary); }
 .badge-coding { background: var(--coding-soft); color: var(--coding-primary); }
 .badge-maker { background: var(--maker-soft); color: var(--maker-primary); }
+.badge-drone { background: #e0f2fe; color: var(--drone-primary); }
 .badge-roadmap { background: var(--roadmap-soft); color: var(--roadmap-primary); }
 
 .section-header h2 {
@@ -1089,9 +1096,153 @@ a {
 
 .badges-showcase {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   margin: 16px 0 20px;
+}
+
+/* 無人機足球區塊 */
+.tag-cyan {
+  background: #e0f2fe;
+  color: var(--drone-primary);
+}
+
+.drone-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.drone-info-card {
+  background: #fff;
+  border: 2px solid var(--drone-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.drone-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.drone-emoji {
+  font-size: 2.2rem;
+}
+
+.drone-card-head h3 {
+  margin: 4px 0 0;
+}
+
+.drone-sim-card {
+  background: #fff;
+  border: 2px solid var(--drone-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.drone-arena-wrap {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.drone-stage {
+  position: relative;
+  height: 270px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 70%, #bbf7d0 100%);
+  border: 2px solid #7dd3fc;
+  overflow: hidden;
+  user-select: none;
+}
+
+.drone-hud {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  z-index: 2;
+}
+
+.drone-goal,
+.drone-obstacle,
+.drone-player {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+}
+
+.drone-goal {
+  font-size: 2.5rem;
+  filter: drop-shadow(0 0 8px rgba(14, 165, 233, 0.7));
+}
+
+.drone-obstacle {
+  font-size: 2.2rem;
+}
+
+.drone-player {
+  font-size: 2.2rem;
+  transition: left 0.1s linear, top 0.1s linear;
+  z-index: 3;
+}
+
+.drone-pad-panel {
+  text-align: center;
+}
+
+.dpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 58px);
+  grid-template-rows: repeat(3, 52px);
+  gap: 8px;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.dpad-btn {
+  border: none;
+  border-radius: 12px;
+  background: var(--drone-primary);
+  color: #fff;
+  font-size: 1.3rem;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #0369a1;
+}
+
+.dpad-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0369a1;
+}
+
+.dpad-center {
+  background: #f1f5f9;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  box-shadow: 0 3px 0 #cbd5e1;
+}
+
+.drone-tip {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
 }
 
 .badge-slot {
@@ -1138,7 +1289,9 @@ a {
   .split-panel,
   .panel-grid,
   .machine-detail-grid,
-  .robot-arena {
+  .robot-arena,
+  .drone-cards-grid,
+  .drone-arena-wrap {
     grid-template-columns: 1fr;
   }
 
@@ -1165,7 +1318,8 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .card-orange {
+  .card-orange,
+  .card-cyan {
     transform: none;
   }
 }

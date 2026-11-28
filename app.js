@@ -12,6 +12,7 @@
   let quizScore = 0;
   let quizAnswered = false;
   let lastRobotMsgKey = null;
+  let lastDroneMsgKey = 'msgReady';
 
   function loadLang() {
     try {
@@ -80,6 +81,10 @@
     if (lastRobotMsgKey && robotStatus) {
       const msg = getDict().robot[lastRobotMsgKey];
       if (msg) robotStatus.textContent = msg;
+    }
+    if (lastDroneMsgKey && droneGameMsg) {
+      const msg = getDict().drone[lastDroneMsgKey];
+      if (msg) droneGameMsg.textContent = msg;
     }
   }
 
@@ -446,7 +451,129 @@
     updateSafetyBtn();
   });
 
-  // === 8. 初次啟動 ===
+  // === 8. 虛擬無人機足球互動模擬器 ===
+  const dronePlayerEl = document.getElementById('dronePlayer');
+  const droneGoalEl = document.getElementById('droneGoal');
+  const droneObstacleEl = document.getElementById('droneObstacle');
+  const droneScoreText = document.getElementById('droneScoreText');
+  const droneGameMsg = document.getElementById('droneGameMsg');
+  const droneResetBtn = document.getElementById('droneResetBtn');
+
+  let dronePos = { x: 18, y: 55 };
+  let goalPos = { x: 80, y: 45 };
+  let cloudPos = { x: 50, y: 55 };
+  let droneScore = 0;
+
+  function setDroneMsg(msgKey) {
+    lastDroneMsgKey = msgKey;
+    if (droneGameMsg && getDict().drone[msgKey]) {
+      droneGameMsg.textContent = getDict().drone[msgKey];
+    }
+  }
+
+  function renderDroneArena() {
+    if (dronePlayerEl) {
+      dronePlayerEl.style.left = `${dronePos.x}%`;
+      dronePlayerEl.style.top = `${dronePos.y}%`;
+    }
+    if (droneGoalEl) {
+      droneGoalEl.style.left = `${goalPos.x}%`;
+      droneGoalEl.style.top = `${goalPos.y}%`;
+    }
+    if (droneObstacleEl) {
+      droneObstacleEl.style.left = `${cloudPos.x}%`;
+      droneObstacleEl.style.top = `${cloudPos.y}%`;
+    }
+    if (droneScoreText) {
+      droneScoreText.textContent = String(droneScore);
+    }
+  }
+
+  function randomizeTargets() {
+    goalPos = {
+      x: 62 + Math.floor(Math.random() * 26),
+      y: 26 + Math.floor(Math.random() * 54)
+    };
+    cloudPos = {
+      x: 38 + Math.floor(Math.random() * 22),
+      y: 28 + Math.floor(Math.random() * 50)
+    };
+  }
+
+  function moveDrone(dir) {
+    const step = 7;
+    if (dir === 'up') dronePos.y = Math.max(20, dronePos.y - step);
+    if (dir === 'down') dronePos.y = Math.min(88, dronePos.y + step);
+    if (dir === 'left') dronePos.x = Math.max(8, dronePos.x - step);
+    if (dir === 'right') dronePos.x = Math.min(92, dronePos.x + step);
+
+    const distCloud = Math.hypot(dronePos.x - cloudPos.x, dronePos.y - cloudPos.y);
+    if (distCloud < 10) {
+      dronePos = { x: 16, y: 55 };
+      setDroneMsg('msgCloud');
+      renderDroneArena();
+      return;
+    }
+
+    const distGoal = Math.hypot(dronePos.x - goalPos.x, dronePos.y - goalPos.y);
+    if (distGoal < 11) {
+      droneScore += 1;
+      dronePos = { x: 16, y: 55 };
+      randomizeTargets();
+      if (droneScore >= 3) {
+        setDroneMsg('msgWin');
+        unlockBadge('drone');
+      } else {
+        setDroneMsg('msgGoal');
+      }
+    }
+
+    renderDroneArena();
+  }
+
+  document.querySelectorAll('.dpad-btn[data-dir]').forEach((btn) => {
+    btn.addEventListener('click', () => moveDrone(btn.dataset.dir));
+  });
+
+  droneResetBtn?.addEventListener('click', () => {
+    droneScore = 0;
+    dronePos = { x: 18, y: 55 };
+    goalPos = { x: 80, y: 45 };
+    cloudPos = { x: 50, y: 55 };
+    setDroneMsg('msgReady');
+    renderDroneArena();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const activeTag = document.activeElement?.tagName;
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+    const keyMap = {
+      ArrowUp: 'up',
+      w: 'up',
+      W: 'up',
+      ArrowDown: 'down',
+      s: 'down',
+      S: 'down',
+      ArrowLeft: 'left',
+      a: 'left',
+      A: 'left',
+      ArrowRight: 'right',
+      d: 'right',
+      D: 'right'
+    };
+    const dir = keyMap[e.key];
+    if (!dir) return;
+    const droneSection = document.getElementById('pillar-drone');
+    if (droneSection) {
+      const rect = droneSection.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        e.preventDefault();
+        moveDrone(dir);
+      }
+    }
+  });
+
+  // === 9. 初次啟動 ===
   applyStaticTranslations();
   renderBadgeUI();
   renderQuiz();
@@ -454,4 +581,5 @@
   renderQueue();
   renderMachineDetail(activeMachineKey);
   updateSafetyBtn();
+  renderDroneArena();
 })();

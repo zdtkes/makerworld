@@ -9,6 +9,7 @@ window.I18N = {
       ct: '🧠 運算思維',
       coding: '🧩 積木程式',
       maker: '🛠️ 創客教室',
+      drone: '🛸 無人機足球',
       roadmap: '🗺️ 學習地圖',
       badgeLabel: '集章進度：'
     },
@@ -26,7 +27,9 @@ window.I18N = {
       card2Title: '積木程式',
       card2Desc: 'Scratch × QUNO 游智盃',
       card3Title: '創客教室',
-      card3Desc: 'xTool M2 雷雕 × A2LC 3D列印'
+      card3Desc: 'xTool M2 雷雕 × A2LC 3D列印',
+      card4Title: '無人機足球',
+      card4Desc: 'S3 無人機竹球 × 虛擬模擬器'
     },
     ct: {
       badge: '主軸一｜大腦升級站',
@@ -200,8 +203,37 @@ window.I18N = {
     badges: [
       { id: 'ct', icon: '🧠', title: '運算思維小達人', desc: '完成 Bebras 思考力測驗 (答對 2 題以上)' },
       { id: 'coding', icon: '🧩', title: '積木工程師', desc: '成功指揮小河龜到達終點' },
-      { id: 'maker', icon: '🛠️', title: '創客小工匠', desc: '完成創客教室安全守則認證' }
+      { id: 'maker', icon: '🛠️', title: '創客小工匠', desc: '完成創客教室安全守則認證' },
+      { id: 'drone', icon: '🛸', title: '空中飛行員', desc: '虛擬無人機足球進球 3 次' }
     ],
+    drone: {
+      badge: '主軸四｜空中科技競技場',
+      title: '🛸 無人機竹球 (S3) × 虛擬無人機足球',
+      subtitle: '把無人機裝進安全球形保護框！先在「虛擬無人機足球模擬器」練好手感，再操控實體 S3 無人機竹球飛越球門得分！',
+      s3Tag: '實體飛控｜S3 課程',
+      s3Title: '無人機竹球課程（S3）',
+      s3Desc: '將輕量四軸無人機包覆在彈性球形防護外框中，就算在室內碰撞也不怕摔傷！課程結合飛控技術與團隊戰術：',
+      s3Li1: '🎯 <strong>基礎飛控</strong>：定點懸停、直線加速、精準穿過空中圓環球門',
+      s3Li2: '⚽ <strong>3v3 團隊攻防</strong>：分工擔任「前鋒（進攻穿環）」與「守門員（阻擋防守）」',
+      s3Li3: '🔧 <strong>創客維修力</strong>：學會拆裝球框、更換螺旋槳葉與檢查馬達平衡',
+      simTag: '零損耗訓練｜線上模擬',
+      simTitle: '虛擬無人機足球（模擬器）',
+      simDesc: '上場實飛前，先在電腦或平板模擬器練習！不用擔心摔壞機器，還能用手機掃描 QR code 變身虛擬遙控器：',
+      simLi1: '🕹️ <strong>四通道遙控手感</strong>：熟悉「油門升降、偏航轉向、前後左右平移」',
+      simLi2: '🏟️ <strong>FAI 虛擬競技場</strong>：免費練習穿越球門、急停閃避與賽後飛行回放',
+      simLi3: '📱 <strong>課堂連線對戰</strong>：支援老師開房間，全班分組進行 3v3 / 5v5 模擬對抗',
+      gameTag: '🛸 現場模擬器',
+      gameTitle: '虛擬無人機足球：穿環進球大挑戰！',
+      gameDesc: '使用方向鍵 / WASD，或點選下方虛擬遙控器按鈕，操控無人機竹球飛進發光球門 ⭕！累積進 3 球即可獲得「🛸 空中飛行員」徽章。',
+      scoreLabel: '進球數：',
+      msgReady: '準備起飛！瞄準發光球門 ⭕',
+      msgGoal: '🎉 漂亮進球！繼續瞄準下一個球門！',
+      msgCloud: '💨 碰到強風雲朵被吹回起點了，再試一次！',
+      msgWin: '🏆 進滿 3 球！解鎖「🛸 空中飛行員」徽章！',
+      padLabel: '🕹️ 虛擬遙控器（點擊或長按移動）：',
+      resetBtn: '重置',
+      padTip: '💡 提示：也可以直接按鍵盤 ↑ ↓ ← → 或 W A S D 飛行喔！'
+    },
     quiz: {
       questionCounter: '題目 {current} / {total}',
       nextBtn: '下一題 ➜',
@@ -299,6 +331,7 @@ window.I18N = {
       ct: '🧠 Thinking',
       coding: '🧩 Block Coding',
       maker: '🛠️ Maker Lab',
+      drone: '🛸 Drone Soccer',
       roadmap: '🗺️ Roadmap',
       badgeLabel: 'Badges: '
     },
@@ -316,7 +349,9 @@ window.I18N = {
       card2Title: 'Block Coding',
       card2Desc: 'Scratch × QUNO Quanta Cup',
       card3Title: 'Maker Lab',
-      card3Desc: 'xTool M2 Laser × A2LC 3D Printer'
+      card3Desc: 'xTool M2 Laser × A2LC 3D Printer',
+      card4Title: 'Drone Soccer',
+      card4Desc: 'S3 Bamboo Drone × Virtual Sim'
     },
     ct: {
       badge: 'Pillar 1 | Brain Power Station',
@@ -490,8 +525,37 @@ window.I18N = {
     badges: [
       { id: 'ct', icon: '🧠', title: 'Logic Explorer', desc: 'Score 2+ on the Bebras mini quiz' },
       { id: 'coding', icon: '🧩', title: 'Block Engineer', desc: 'Guide the River Turtle to the goal' },
-      { id: 'maker', icon: '🛠️', title: 'Junior Maker', desc: 'Complete the Maker Safety Checklist' }
+      { id: 'maker', icon: '🛠️', title: 'Junior Maker', desc: 'Complete the Maker Safety Checklist' },
+      { id: 'drone', icon: '🛸', title: 'Drone Pilot', desc: 'Score 3 goals in Virtual Drone Soccer' }
     ],
+    drone: {
+      badge: 'Pillar 4 | Aerial Tech Arena',
+      title: '🛸 Drone Bamboo Ball (S3) × Virtual Drone Soccer',
+      subtitle: 'Put a drone inside a safe spherical cage! Practice flying in the Virtual Drone Soccer Simulator first, then pilot real S3 bamboo-ball drones through the goal ring!',
+      s3Tag: 'Real Flight | S3 Course',
+      s3Title: 'Drone Bamboo Ball Course (S3)',
+      s3Desc: 'A lightweight quadcopter wrapped in a bouncy spherical guard—safe even for indoor bumps! Learn both flight control and team tactics:',
+      s3Li1: '🎯 <strong>Flight Basics</strong>: Hovering, straight sprints, and flying cleanly through aerial goal rings',
+      s3Li2: '⚽ <strong>3v3 Team Play</strong>: Split roles between Striker (scoring) and Keeper (blocking)',
+      s3Li3: '🔧 <strong>Maker Repair Skills</strong>: Assemble guards, swap propellers, and check motor balance',
+      simTag: 'Zero-Cost Practice | Simulator',
+      simTitle: 'Virtual Drone Soccer Simulator',
+      simDesc: 'Practice on a PC or tablet simulator before real flights! No crash repair costs, and you can even scan a QR code to use your phone as a controller:',
+      simLi1: '🕹️ <strong>4-Channel Control</strong>: Master Throttle, Yaw, Pitch, and Roll movement',
+      simLi2: '🏟️ <strong>FAI Virtual Arena</strong>: Practice goal-ring passes, quick stops, and flight replays',
+      simLi3: '📱 <strong>Class Multiplayer</strong>: Teachers can host rooms for 3v3 / 5v5 team matches',
+      gameTag: '🛸 Live Mini-Sim',
+      gameTitle: 'Virtual Drone Soccer: Goal Ring Challenge!',
+      gameDesc: 'Use Arrow Keys / WASD or the virtual controller below to fly your drone ball into the glowing goal ⭕! Score 3 goals to unlock the "🛸 Drone Pilot" badge.',
+      scoreLabel: 'Goals: ',
+      msgReady: 'Ready for takeoff! Aim for the glowing goal ⭕',
+      msgGoal: '🎉 Nice goal! Aim for the next ring!',
+      msgCloud: '💨 Gusty cloud pushed you back to start—try again!',
+      msgWin: '🏆 3 Goals Scored! Unlocked "🛸 Drone Pilot" badge!',
+      padLabel: '🕹️ Virtual Controller (click or hold):',
+      resetBtn: 'Reset',
+      padTip: '💡 Tip: You can also use keyboard ↑ ↓ ← → or W A S D to fly!'
+    },
     quiz: {
       questionCounter: 'Question {current} / {total}',
       nextBtn: 'Next ➜',
@@ -589,6 +653,7 @@ window.I18N = {
       ct: '🧠 컴퓨팅 사고',
       coding: '🧩 블록 코딩',
       maker: '🛠️ 메이커실',
+      drone: '🛸 드론 축구',
       roadmap: '🗺️ 학습 로드맵',
       badgeLabel: '배지 현황: '
     },
@@ -606,7 +671,9 @@ window.I18N = {
       card2Title: '블록 코딩',
       card2Desc: 'Scratch × QUNO 창작 대회',
       card3Title: '메이커 교실',
-      card3Desc: 'xTool M2 레이저 × A2LC 3D프린터'
+      card3Desc: 'xTool M2 레이저 × A2LC 3D프린터',
+      card4Title: '드론 축구',
+      card4Desc: 'S3 대나무 드론볼 × 가상 시뮬레이터'
     },
     ct: {
       badge: '주제 1 | 두뇌 업그레이드 스테이션',
@@ -780,8 +847,37 @@ window.I18N = {
     badges: [
       { id: 'ct', icon: '🧠', title: '논리 탐험가', desc: '비브라스 퀴즈 2문제 이상 정답' },
       { id: 'coding', icon: '🧩', title: '블록 엔지니어', desc: '아기 거북이를 도착점까지 안내' },
-      { id: 'maker', icon: '🛠️', title: '주니어 메이커', desc: '메이커 안전 수칙 인증 완료' }
+      { id: 'maker', icon: '🛠️', title: '주니어 메이커', desc: '메이커 안전 수칙 인증 완료' },
+      { id: 'drone', icon: '🛸', title: '드론 파일럿', desc: '가상 드론 축구 3골 성공' }
     ],
+    drone: {
+      badge: '주제 4 | 공중 테크 경기장',
+      title: '🛸 드론 대나무볼 (S3) × 가상 드론 축구',
+      subtitle: '드론을 안전한 원형 보호 프레임 안에 넣었어요! 먼저 "가상 드론 축구 시뮬레이터"로 감각을 익힌 뒤, 실제 S3 드론볼로 공중 골대를 통과해 보세요!',
+      s3Tag: '실전 비행 | S3 과정',
+      s3Title: '드론 대나무볼 과정 (S3)',
+      s3Desc: '가벼운 4축 드론을 탄성 있는 원형 가드로 감싸 실내 충돌에도 안전해요! 비행 제어와 팀 전술을 함께 배워요:',
+      s3Li1: '🎯 <strong>기초 비행 제어</strong>: 제자리 호버링, 직선 가속, 공중 원형 골대 정밀 통과',
+      s3Li2: '⚽ <strong>3v3 팀 공수 전술</strong>: 공격수(골대 통과)와 골키퍼(수비) 역할 분담',
+      s3Li3: '🔧 <strong>메이커 정비 능력</strong>: 보호 가드 조립, 프로펠러 교체 및 모터 밸런스 점검',
+      simTag: '파손 걱정 제로 | 온라인 시뮬레이터',
+      simTitle: '가상 드론 축구 시뮬레이터',
+      simDesc: '실제 비행 전에 PC나 태블릿 시뮬레이터로 연습해요! 기체 파손 걱정 없이 QR코드로 스마트폰을 조종기처럼 쓸 수도 있어요:',
+      simLi1: '🕹️ <strong>4채널 조종 감각</strong>: 스로틀(상승·하강), 요(회전), 피치·롤(전후좌우) 익히기',
+      simLi2: '🏟️ <strong>FAI 가상 경기장</strong>: 골대 통과, 급정지 회피, 비행 리플레이 무료 연습',
+      simLi3: '📱 <strong>학급 온라인 대전</strong>: 선생님이 방을 열어 반 친구들과 3v3 / 5v5 모의 대결',
+      gameTag: '🛸 미니 시뮬레이터',
+      gameTitle: '가상 드론 축구: 골대 통과 챌린지!',
+      gameDesc: '방향키 / WASD 또는 아래 가상 조종기 버튼으로 드론볼을 조종해 빛나는 골대 ⭕를 통과하세요! 3골을 넣으면 "🛸 드론 파일럿" 배지를 받아요.',
+      scoreLabel: '득점: ',
+      msgReady: '이륙 준비 완료! 빛나는 골대 ⭕를 향해 날아가요',
+      msgGoal: '🎉 멋진 골이에요! 다음 골대도 통과해 보세요!',
+      msgCloud: '💨 강한 바람 구름에 부딪혀 출발점으로 돌아갔어요!',
+      msgWin: '🏆 3골 달성! "🛸 드론 파일럿" 배지를 획득했어요!',
+      padLabel: '🕹️ 가상 조종기 (클릭 또는 길게 누르기):',
+      resetBtn: '초기화',
+      padTip: '💡 팁: 키보드 ↑ ↓ ← → 또는 W A S D로도 조종할 수 있어요!'
+    },
     quiz: {
       questionCounter: '문제 {current} / {total}',
       nextBtn: '다음 문제 ➜',
