@@ -1,6 +1,6 @@
 window.I18N = {
   'zh-Hant': {
-    pageTitle: '科技創客探險基地｜4–6 年級科技創課特色網',
+    pageTitle: '科技創客探險基地｜4–6 年級科技創課課程網',
     brand: {
       title: '科技創客探險基地',
       subtitle: '國小 4–6 年級專屬課程'
@@ -14,7 +14,7 @@ window.I18N = {
       badgeLabel: '集章進度：'
     },
     hero: {
-      pill: '✨ 國小 4–6 年級科技創課特色課程',
+      pill: '✨ 國小 4–6 年級科技創課課程',
       title: '動腦想邏輯、動手做創意<br /><span class="gradient-text">歡迎來到未來創客基地！</span>',
       desc: '在這裡，我們不只是「玩電腦」和「做勞作」，而是要學會用<strong>運算思維</strong>拆解難題、用 <strong>Scratch 與 QUNO</strong> 寫出會動的程式，再走進<strong>創客教室</strong>用雷雕機與 3D 列印機把點子變成真的作品！',
       ctaPrimary: '開始第一關冒險 👇',

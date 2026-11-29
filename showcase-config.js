@@ -30,7 +30,7 @@ window.SHOWCASE_CONFIG = {
     photosTitle: "前往 Google 相簿觀看活動花絮"
   },
 
-  // 特色一：運算思維 (ct.html)
+  // 課程一：運算思維 (ct.html)
   ct: {
     title: "📸 運算思維學習成果",
     description: "預留放置 Bebras 挑戰紀錄、邏輯解謎學習單與課堂思考筆記。",
@@ -40,7 +40,7 @@ window.SHOWCASE_CONFIG = {
     photosTitle: "運算思維課堂 Google 相簿"
   },
 
-  // 特色二：積木程式 (coding.html)
+  // 課程二：積木程式 (coding.html)
   coding: {
     title: "📸 積木程式作品成果",
     description: "預留放置 Scratch 動畫遊戲專案、QUNO 軟硬體作品影片與廣達游智盃參賽紀錄。",
@@ -50,7 +50,7 @@ window.SHOWCASE_CONFIG = {
     photosTitle: "積木程式作品 Google 相簿"
   },
 
-  // 特色三：創客教室 (maker.html)
+  // 課程三：創客教室 (maker.html)
   maker: {
     title: "📸 創客教室實作成果",
     description: "預留放置 xTool M2 雷雕木牌、A2LC 3D 列印模型、熱轉印文創與徽章作品照片。",
@@ -60,7 +60,7 @@ window.SHOWCASE_CONFIG = {
     photosTitle: "創客教室作品 Google 相簿"
   },
 
-  // 特色四：無人機足球 (drone.html)
+  // 課程四：無人機足球 (drone.html)
   drone: {
     title: "📸 無人機足球訓練成果",
     description: "預留放置 S3 無人機竹球飛行練習、虛擬模擬器競賽與班級對戰剪影。",
