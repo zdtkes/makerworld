@@ -3,619 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>科技創客探險基地｜4–6 年級科技創課特色網</title>
-  <meta name="description" content="專為國小 4–6 年級設計的科技創課學習網頁：結合運算思維、Scratch 與 QUNO 積木程式、創客教室（雷雕機 xTool M2、A2LC 3D列印、熱轉印、徽章機）與精選網路資源。" />
+  <title>科技創客探險基地｜國小 4–6 年級特色課程</title>
+  <meta name="description" content="國小 4–6 年級科技創課特色課程總覽：運算思維、積木程式、創客教室與無人機足球，並預留 Google Drive / Google 相簿成果展示。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- 頂部導覽列 -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand">
+      <a href="index.html" class="brand">
         <span class="brand-badge" aria-hidden="true">🚀</span>
         <span class="brand-text">
-          <strong data-i18n="brand.title">科技創客探險基地</strong>
-          <small data-i18n="brand.subtitle">國小 4–6 年級專屬課程</small>
+          <strong>科技創客探險基地</strong>
+          <small>國小 4–6 年級特色課程</small>
         </span>
       </a>
 
       <nav class="main-nav" aria-label="主導覽">
-        <a href="#pillar-ct" class="nav-link nav-ct" data-i18n="nav.ct">🧠 運算思維</a>
-        <a href="#pillar-coding" class="nav-link nav-coding" data-i18n="nav.coding">🧩 積木程式</a>
-        <a href="#pillar-maker" class="nav-link nav-maker" data-i18n="nav.maker">🛠️ 創客教室</a>
-        <a href="#pillar-drone" class="nav-link nav-drone" data-i18n="nav.drone">🛸 無人機足球</a>
-        <a href="#roadmap" class="nav-link nav-roadmap" data-i18n="nav.roadmap">🗺️ 學習地圖</a>
+        <a href="index.html" class="nav-link active">🏠 首頁</a>
+        <a href="ct.html" class="nav-link nav-ct">🧠 運算思維</a>
+        <a href="coding.html" class="nav-link nav-coding">🧩 積木程式</a>
+        <a href="maker.html" class="nav-link nav-maker">🛠️ 創客教室</a>
+        <a href="drone.html" class="nav-link nav-drone">🛸 無人機足球</a>
       </nav>
-
-      <div class="header-actions">
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="zh-Hant">繁中</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ko">한국어</button>
-        </div>
-
-        <button type="button" class="badge-counter-btn" id="openBadgeModalBtn" aria-label="查看我的探險徽章">
-          <span class="trophy-icon">🏆</span>
-          <span><span data-i18n="nav.badgeLabel">集章進度：</span><strong id="badgeCountText">0</strong> / 4</span>
-        </button>
-      </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- 英雄區 -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="pill-tag" data-i18n="hero.pill">✨ 國小 4–6 年級科技創課特色課程</div>
-          <h1 data-i18n-html="hero.title">動腦想邏輯、動手做創意<br /><span class="gradient-text">歡迎來到未來創客基地！</span></h1>
-          <p class="hero-desc" data-i18n-html="hero.desc">
-            在這裡，我們不只是「玩電腦」和「做勞作」，而是要學會用<strong>運算思維</strong>拆解難題、用 <strong>Scratch 與 QUNO</strong> 寫出會動的程式，再走進<strong>創客教室</strong>用雷雕機與 3D 列印機把點子變成真的作品！
-          </p>
-          <div class="hero-actions">
-            <a href="#pillar-ct" class="btn btn-primary" data-i18n="hero.ctaPrimary">開始第一關冒險 👇</a>
-            <a href="#resources-hub" class="btn btn-secondary" data-i18n="hero.ctaSecondary">免費學習資源總覽 🔗</a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat-chip">
-              <span class="stat-num">4</span>
-              <span class="stat-label" data-i18n="hero.stat1">大核心主軸</span>
-            </div>
-            <div class="stat-chip">
-              <span class="stat-num">4</span>
-              <span class="stat-label" data-i18n="hero.stat2">大創客神機</span>
-            </div>
-            <div class="stat-chip">
-              <span class="stat-num">10+</span>
-              <span class="stat-label" data-i18n="hero.stat3">精選免費資源</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <div class="floating-card card-blue">
-            <span class="fc-icon">🧠</span>
-            <div>
-              <strong data-i18n="hero.card1Title">運算思維</strong>
-              <p data-i18n="hero.card1Desc">Bebras 挑戰賽 × 邏輯推理</p>
-            </div>
-          </div>
-          <div class="floating-card card-orange">
-            <span class="fc-icon">🧩</span>
-            <div>
-              <strong data-i18n="hero.card2Title">積木程式</strong>
-              <p data-i18n="hero.card2Desc">Scratch × QUNO 游智盃</p>
-            </div>
-          </div>
-          <div class="floating-card card-green">
-            <span class="fc-icon">⚙️</span>
-            <div>
-              <strong data-i18n="hero.card3Title">創客教室</strong>
-              <p data-i18n="hero.card3Desc">xTool M2 雷雕 × A2LC 3D列印</p>
-            </div>
-          </div>
-          <div class="floating-card card-cyan">
-            <span class="fc-icon">🛸</span>
-            <div>
-              <strong data-i18n="hero.card4Title">無人機足球</strong>
-              <p data-i18n="hero.card4Desc">S3 無人機竹球 × 虛擬模擬器</p>
-            </div>
-          </div>
-        </div>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="pill-tag">✨ 國小 4–6 年級科技創課</span>
+        <h1>動腦想邏輯、動手做創意</h1>
+        <p>
+          將課程特色拆分為四大主題網頁：運算思維、積木程式、創客教室與無人機足球，元素簡潔好操作，並預留 Google Drive 與 Google 相簿成果展示區。
+        </p>
       </div>
     </section>
 
-    <!-- 主軸一：運算思維 -->
-    <section id="pillar-ct" class="section section-ct">
+    <section class="section">
       <div class="container">
-        <div class="section-header">
-          <span class="pillar-badge badge-ct" data-i18n="ct.badge">主軸一｜大腦升級站</span>
-          <h2 data-i18n="ct.title">🧠 運算思維：像科學家一樣思考！</h2>
-          <p class="section-subtitle" data-i18n="ct.subtitle">
-            寫程式之前，先訓練大腦的四大超能力！不用背英文單字，從生活故事與解謎遊戲中學會聰明解決問題。
-          </p>
-        </div>
+        <h2 class="section-title">四大課程特色分頁</h2>
+        <p class="section-desc">點選任一張卡片，進入該特色的專屬網頁。</p>
 
-        <!-- 四大核心能力卡 -->
         <div class="grid-4">
-          <article class="ability-card">
-            <div class="ability-icon">✂️</div>
-            <h3 data-i18n="ct.ab1Title">1. 問題拆解</h3>
-            <p data-i18n="ct.ab1Desc">把一個大難題切成好幾個小任務。就像「準備園遊會」，可以拆成海報、商品、記帳三個小組分頭完成！</p>
-          </article>
-          <article class="ability-card">
-            <div class="ability-icon">🔍</div>
-            <h3 data-i18n="ct.ab2Title">2. 模式辨識</h3>
-            <p data-i18n="ct.ab2Desc">找出事情重複出現的規律。就像整理樂高積木時，按顏色或大小分類，找零件就變超快！</p>
-          </article>
-          <article class="ability-card">
-            <div class="ability-icon">🗺️</div>
-            <h3 data-i18n="ct.ab3Title">3. 抽象化</h3>
-            <p data-i18n="ct.ab3Desc">抓住最重要的重點，忽略不重要的細節。就像捷運路線圖，不畫出每一棟房子，只留下站名與轉乘線！</p>
-          </article>
-          <article class="ability-card">
-            <div class="ability-icon">📋</div>
-            <h3 data-i18n="ct.ab4Title">4. 演算法</h3>
-            <p data-i18n="ct.ab4Desc">寫出清楚、有順序的步驟。就像一份美味的「鬆餅食譜」，照著步驟做，誰都能做出成功料理！</p>
-          </article>
-        </div>
-
-        <!-- 互動闖關區 + 課程連結 -->
-        <div class="split-panel">
-          <div class="interactive-box" id="ctQuizBox">
-            <div class="box-header">
-              <span class="box-tag" data-i18n="ct.quizTag">🎮 現場小挑戰</span>
-              <h3 data-i18n="ct.quizTitle">Bebras 風格：小小思考力測驗</h3>
-              <p data-i18n="ct.quizDesc">答對 2 題以上，即可獲得「🧠 運算思維小達人」徽章！</p>
-            </div>
-            <div id="quizContainer" class="quiz-container">
-              <!-- 由 app.js 動態渲染題目 -->
-            </div>
-          </div>
-
-          <div class="links-box">
-            <div class="box-header">
-              <span class="box-tag tag-blue" data-i18n="ct.linksTag">🔗 課程指定 & 精選網站</span>
-              <h3 data-i18n="ct.linksTitle">運算思維線上練功房</h3>
-            </div>
-            <ul class="resource-list">
-              <li>
-                <a href="https://bebras.csie.ntnu.edu.tw/" target="_blank" rel="noopener noreferrer" class="resource-item">
-                  <span class="res-emoji">🦫</span>
-                  <div class="res-info">
-                    <strong data-i18n="ct.res1Title">Bebras 國際運算思維挑戰賽</strong>
-                    <p data-i18n="ct.res1Desc">推薦五、六年級點選首頁「牛刀小試 (Benjamin 組)」，免登入直接挑戰生活邏輯題！</p>
-                  </div>
-                  <span class="res-arrow">↗</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://fustyles.github.io/competition/" target="_blank" rel="noopener noreferrer" class="resource-item">
-                  <span class="res-emoji">🏅</span>
-                  <div class="res-info">
-                    <strong data-i18n="ct.res2Title">fustyles 運算思維與競賽練習網</strong>
-                    <p data-i18n="ct.res2Desc">法蘭斯老師整理的競賽題庫與互動工具，幫助熟悉各類運算思維與程式解題技巧。</p>
-                  </div>
-                  <span class="res-arrow">↗</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://demo.csie.ntnu.edu.tw/" target="_blank" rel="noopener noreferrer" class="resource-item">
-                  <span class="res-emoji">🏫</span>
-                  <div class="res-info">
-                    <strong data-i18n="ct.res3Title">臺師大資工 Demo 展示系統</strong>
-                    <p data-i18n="ct.res3Desc">科技子三與各類資訊科技實作範例展示平台，看看大哥哥大姊姊怎麼做專題！</p>
-                  </div>
-                  <span class="res-arrow">↗</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://code.org/hourofcode" target="_blank" rel="noopener noreferrer" class="resource-item">
-                  <span class="res-emoji">⛏️</span>
-                  <div class="res-info">
-                    <strong data-i18n="ct.res4Title">Code.org 一小時玩程式（繁體中文）</strong>
-                    <p data-i18n="ct.res4Desc">用 Minecraft、憤怒鳥、冰雪奇緣玩闖關，輕鬆學會序列、迴圈與條件判斷！</p>
-                  </div>
-                  <span class="res-arrow">↗</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 主軸二：積木程式 -->
-    <section id="pillar-coding" class="section section-coding">
-      <div class="container">
-        <div class="section-header">
-          <span class="pillar-badge badge-coding" data-i18n="coding.badge">主軸二｜程式魔法學院</span>
-          <h2 data-i18n="coding.title">🧩 積木程式：Scratch × QUNO 創意動起來</h2>
-          <p class="section-subtitle" data-i18n="coding.subtitle">
-            把程式碼變成彩色拼圖！先用 Scratch 創作動畫和遊戲，再搭配 QUNO 開發板控制真實世界的燈光與感測器。
-          </p>
-        </div>
-
-        <!-- 頁籤切換：Scratch / QUNO / 廣達游智盃 -->
-        <div class="tabs-wrapper">
-          <div class="tab-buttons" role="tablist" aria-label="積木程式學習單元">
-            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-scratch" data-i18n="coding.tab1">🐱 Scratch 創意動畫遊戲</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-quno" data-i18n="coding.tab2">🤖 QUNO 軟硬體互動</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-quanta" data-i18n="coding.tab3">🌊 廣達游智盃競賽舞台</button>
-          </div>
-
-          <div class="tab-panels">
-            <!-- Tab 1: Scratch -->
-            <div class="tab-panel active" id="tab-scratch" role="tabpanel">
-              <div class="panel-grid">
-                <div>
-                  <h3 data-i18n="coding.t1Title">用 Scratch 3.0 說出你的故事</h3>
-                  <p data-i18n="coding.t1Desc">由麻省理工學院（MIT）開發的積木程式語言，只要像拼樂高一樣把「移動」、「如果…那麼…」、「重複」積木接起來，就能做出：</p>
-                  <ul class="check-list">
-                    <li data-i18n="coding.t1Li1">✨ 會跳舞的名字與會說話的生日賀卡</li>
-                    <li data-i18n="coding.t1Li2">🎮 自己設計關卡的闖關小遊戲</li>
-                    <li data-i18n="coding.t1Li3">📐 結合國小數學的幾何畫圖機（搭配均一教育平台課程）</li>
-                  </ul>
-                  <div class="panel-links">
-                    <a href="https://scratch.mit.edu/" target="_blank" rel="noopener noreferrer" class="btn btn-orange" data-i18n="coding.t1Btn1">前往 Scratch 官網 ↗</a>
-                    <a href="https://www.junyiacademy.org/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-orange" data-i18n="coding.t1Btn2">均一「Scratch 玩程式」↗</a>
-                  </div>
-                </div>
-                <div class="info-highlight-card">
-                  <h4 data-i18n="coding.t1BoxTitle">💡 課程示範與微課程</h4>
-                  <p data-i18n="coding.t1BoxDesc">老師幫大家準備了線上示範網站，隨時可以打開看範例：</p>
-                  <a href="https://sites.google.com/tkes.chc.edu.tw/scratch/full-page-embed" target="_blank" rel="noopener noreferrer" class="mini-link-card">
-                    <span data-i18n="coding.t1Link1">📺 廣達游於智 Scratch 示範網站</span>
-                    <small>sites.google.com/tkes.chc.edu.tw/scratch</small>
-                  </a>
-                  <a href="https://sites.google.com/view/scminicourse/IE" target="_blank" rel="noopener noreferrer" class="mini-link-card">
-                    <span data-i18n="coding.t1Link2">📚 積木程式微課程 (SC Mini Course)</span>
-                    <small>sites.google.com/view/scminicourse/IE</small>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tab 2: QUNO -->
-            <div class="tab-panel" id="tab-quno" role="tabpanel">
-              <div class="panel-grid">
-                <div>
-                  <h3 data-i18n="coding.t2Title">QUNO × Qblock：讓程式走出螢幕！</h3>
-                  <p data-i18n-html="coding.t2Desc">「廣達《游於智》計畫」帶來的 <strong>QUNO 開發板</strong>，讓你的積木程式不只在電腦裡跑，還能真正控制現實生活中的電子零件！</p>
-                  <ul class="check-list">
-                    <li data-i18n-html="coding.t2Li1">🌈 <strong>RGB 全彩 LED 燈</strong>：寫出會變色的紅綠燈或心情夜燈</li>
-                    <li data-i18n-html="coding.t2Li2">📏 <strong>超音波感測器</strong>：偵測距離，做成自動感應垃圾桶或防盜警報器</li>
-                    <li data-i18n-html="coding.t2Li3">🦾 <strong>伺服馬達</strong>：讓紙板機器人揮手、做出自動開關閘門</li>
-                  </ul>
-                  <div class="panel-links">
-                    <a href="https://www.quanta-edu.org/" target="_blank" rel="noopener noreferrer" class="btn btn-orange" data-i18n="coding.t2Btn1">認識廣達文教基金會《游於智》↗</a>
-                  </div>
-                </div>
-                <div class="info-highlight-card">
-                  <h4 data-i18n="coding.t2BoxTitle">🔌 什麼是「感測器 → 程式 → 致動器」？</h4>
-                  <div class="flow-steps">
-                    <div class="flow-step"><span data-i18n="coding.flow1Title">1. 感測</span><small data-i18n="coding.flow1Desc">超音波發現有人靠近</small></div>
-                    <div class="flow-arrow">➜</div>
-                    <div class="flow-step"><span data-i18n="coding.flow2Title">2. 思考</span><small data-i18n="coding.flow2Desc">QUNO 執行積木判斷</small></div>
-                    <div class="flow-arrow">➜</div>
-                    <div class="flow-step"><span data-i18n="coding.flow3Title">3. 行動</span><small data-i18n="coding.flow3Desc">馬達打開 + 亮綠燈！</small></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tab 3: 廣達游智盃 -->
-            <div class="tab-panel" id="tab-quanta" role="tabpanel">
-              <div class="panel-grid">
-                <div>
-                  <h3 data-i18n="coding.t3Title">第八屆「廣達游智盃」創意程式競賽</h3>
-                  <p data-i18n-html="coding.t3Desc">專為<strong>國小 4–6 年級</strong>設計的全國性程式舞台！兩人一組隊，一起腦力激盪、分工合作解決生活中的真實問題。</p>
-                  <ul class="check-list">
-                    <li data-i18n-html="coding.t3Li1">🌊 <strong>本屆主題「與我『河』關？」</strong>：化身「河流大使」，調查家鄉的河流或水圳，用 Scratch 做出故事動畫或環保互動遊戲！</li>
-                    <li data-i18n-html="coding.t3Li2">💻 <strong>初賽作品徵件</strong>：115/12/01 ～ 116/01/24 上傳 Scratch 作品</li>
-                    <li data-i18n-html="coding.t3Li3">⚡ <strong>決賽迷你黑客松</strong>：116/04/17 於科教館現場限時創意實作！</li>
-                  </ul>
-                </div>
-                <div class="info-highlight-card">
-                  <h4 data-i18n="coding.t3BoxTitle">🏆 參賽小隊分工秘訣</h4>
-                  <p data-i18n="coding.t3BoxDesc">兩個人合作最棒的地方就是可以發揮各自專長：</p>
-                  <ul class="mini-bullets">
-                    <li data-i18n-html="coding.t3B1">🎨 <strong>美術設計師</strong>：繪製河流背景、角色造型與說明文字</li>
-                    <li data-i18n-html="coding.t3B2">⚙️ <strong>程式工程師</strong>：設計分數計算、角色移動與關卡切換</li>
-                    <li data-i18n-html="coding.t3B3">🎤 <strong>故事探險家</strong>：一起查資料，設計最有趣的互動結局！</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 互動積木小遊戲：幫小河龜走到終點 -->
-        <div class="robot-game-card">
-          <div class="box-header">
-            <span class="box-tag tag-orange" data-i18n="robot.tag">🕹️ 互動體驗</span>
-            <h3 data-i18n="robot.title">積木指令排排看：幫「小河龜」撿垃圾到達終點！</h3>
-            <p data-i18n="robot.desc">點選下方的程式積木，把正確步驟排進執行區，再按下「執行程式」讓小河龜出發吧！完成關卡可獲得「🧩 積木工程師」徽章。</p>
-          </div>
-          <div class="robot-arena">
-            <div class="grid-board" id="robotBoard" aria-label="4x4 程式方格地圖">
-              <!-- 由 app.js 繪製 4x4 地圖 -->
-            </div>
-            <div class="robot-controls">
-              <div class="palette-blocks">
-                <span class="control-label" data-i18n="robot.paletteLabel">📦 可用積木（點一下加入）：</span>
-                <div class="block-buttons">
-                  <button type="button" class="code-block block-move" data-cmd="UP" data-i18n="robot.cmdUp">⬆️ 向上走 1 格</button>
-                  <button type="button" class="code-block block-move" data-cmd="RIGHT" data-i18n="robot.cmdRight">➡️ 向右走 1 格</button>
-                  <button type="button" class="code-block block-move" data-cmd="DOWN" data-i18n="robot.cmdDown">⬇️ 向下走 1 格</button>
-                  <button type="button" class="code-block block-move" data-cmd="LEFT" data-i18n="robot.cmdLeft">⬅️ 向左走 1 格</button>
-                </div>
-              </div>
-              <div class="program-queue">
-                <span class="control-label" data-i18n="robot.queueLabel">📜 我的程式積木序列：</span>
-                <div id="programList" class="program-list">
-                  <span class="empty-hint" data-i18n="robot.emptyHint">（請點選上方積木加入指令）</span>
-                </div>
-              </div>
-              <div class="runner-actions">
-                <button type="button" class="btn btn-orange" id="runProgramBtn" data-i18n="robot.runBtn">▶️ 執行程式</button>
-                <button type="button" class="btn btn-ghost" id="clearProgramBtn" data-i18n="robot.clearBtn">🗑️ 清空重排</button>
-                <span id="robotStatus" class="robot-status" aria-live="polite"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 主軸三：創客教室 -->
-    <section id="pillar-maker" class="section section-maker">
-      <div class="container">
-        <div class="section-header">
-          <span class="pillar-badge badge-maker" data-i18n="maker.badge">主軸三｜數位製造工坊</span>
-          <h2 data-i18n="maker.title">🛠️ 創客教室：把螢幕裡的設計變成真的！</h2>
-          <p class="section-subtitle" data-i18n="maker.subtitle">
-            認識教室裡的四大魔法機器！點選下方任何一台設備卡片，查看「怎麼設計」、「可以做什麼」與「安全守則」。
-          </p>
-        </div>
-
-        <div class="maker-grid">
-          <button type="button" class="maker-card active" data-machine="laser">
-            <span class="maker-emoji">⚡</span>
-            <h3 data-i18n="maker.m1Title">xTool M2 雷射雕刻機</h3>
-            <span class="maker-tag" data-i18n="maker.m1Tag">減法製造｜切割 × 雕刻</span>
-            <p data-i18n="maker.m1Desc">用雷射光束在木板或壓克力上精準畫圖與切割！</p>
-          </button>
-
-          <button type="button" class="maker-card" data-machine="printer3d">
-            <span class="maker-emoji">🧊</span>
-            <h3 data-i18n="maker.m2Title">A2LC 3D 列印機</h3>
-            <span class="maker-tag" data-i18n="maker.m2Tag">加法製造｜一層一層堆疊</span>
-            <p data-i18n="maker.m2Desc">把立體模型從無到有印出來，打造專屬玩具與零件！</p>
-          </button>
-
-          <button type="button" class="maker-card" data-machine="heatpress">
-            <span class="maker-emoji">👕</span>
-            <h3 data-i18n="maker.m3Title">熱轉印機</h3>
-            <span class="maker-tag" data-i18n="maker.m3Tag">高溫壓印｜文創布品與杯墊</span>
-            <p data-i18n="maker.m3Desc">把自己畫的插畫印到帆布袋、班服或紀念馬克杯上！</p>
-          </button>
-
-          <button type="button" class="maker-card" data-machine="badge">
-            <span class="maker-emoji">📛</span>
-            <h3 data-i18n="maker.m4Title">徽章機</h3>
-            <span class="maker-tag" data-i18n="maker.m4Tag">快速手作｜人人都能當設計師</span>
-            <p data-i18n="maker.m4Desc">繪製圖案並壓製成亮晶晶的胸章，最適合班級活動！</p>
-          </button>
-        </div>
-
-        <!-- 設備詳細資訊面板 -->
-        <div class="machine-detail-box" id="machineDetailBox">
-          <!-- 由 app.js 動態切換內容 -->
-        </div>
-
-        <!-- 創客安全檢查清單（集章任務三） -->
-        <div class="safety-card">
-          <div class="safety-header">
+          <article class="card feature-card theme-ct">
             <div>
-              <span class="box-tag tag-green" data-i18n="safety.tag">🛡️ 創客認證任務</span>
-              <h3 data-i18n="safety.title">小小創客安全守則檢查表</h3>
-              <p data-i18n="safety.desc">全部勾選並了解原因後，即可獲得「🛠️ 創客小工匠」徽章！</p>
+              <div class="card-icon">🧠</div>
+              <span class="card-tag">特色一</span>
+              <h3>運算思維</h3>
+              <p>從生活故事與 Bebras 挑戰培養拆解、模式辨識、抽象化與演算法能力。</p>
             </div>
-            <button type="button" class="btn btn-green" id="claimMakerBadgeBtn" disabled data-i18n="safety.btn">完成認證領取徽章</button>
-          </div>
-          <div class="safety-checklist">
-            <label class="safety-item">
-              <input type="checkbox" class="safety-check" />
-              <span data-i18n-html="safety.c1"><strong>雷雕機運作時</strong>：絕對不強行打開上蓋，並確認排煙管有接好！</span>
-            </label>
-            <label class="safety-item">
-              <input type="checkbox" class="safety-check" />
-              <span data-i18n-html="safety.c2"><strong>材料不亂放</strong>：不切割 PVC 等含氯塑膠，只用木板、厚紙板或指定壓克力。</span>
-            </label>
-            <label class="safety-item">
-              <input type="checkbox" class="safety-check" />
-              <span data-i18n-html="safety.c3"><strong>高溫要小心</strong>：3D 列印噴頭與熱轉印機溫度很高，加熱壓印由老師協助操作！</span>
-            </label>
-            <label class="safety-item">
-              <input type="checkbox" class="safety-check" />
-              <span data-i18n-html="safety.c4"><strong>尺寸看清楚</strong>：在 Tinkercad 畫圖時先確認單位是 <code>mm</code>（毫米），才不會印出巨無霸或迷你版！</span>
-            </label>
-          </div>
+            <a href="ct.html" class="btn btn-ct">進入運算思維 →</a>
+          </article>
+
+          <article class="card feature-card theme-coding">
+            <div>
+              <div class="card-icon">🧩</div>
+              <span class="card-tag">特色二</span>
+              <h3>積木程式</h3>
+              <p>透過 Scratch 創作動畫遊戲，結合 QUNO 軟硬體互動並挑戰廣達游智盃。</p>
+            </div>
+            <a href="coding.html" class="btn btn-coding">進入積木程式 →</a>
+          </article>
+
+          <article class="card feature-card theme-maker">
+            <div>
+              <div class="card-icon">🛠️</div>
+              <span class="card-tag">特色三</span>
+              <h3>創客教室</h3>
+              <p>操作 xTool M2 雷雕機、A2LC 3D 列印機、熱轉印機與徽章機實現創意。</p>
+            </div>
+            <a href="maker.html" class="btn btn-maker">進入創客教室 →</a>
+          </article>
+
+          <article class="card feature-card theme-drone">
+            <div>
+              <div class="card-icon">🛸</div>
+              <span class="card-tag">特色四</span>
+              <h3>無人機足球</h3>
+              <p>結合 S3 無人機竹球實飛與虛擬無人機足球模擬器，體驗空中團隊競技。</p>
+            </div>
+            <a href="drone.html" class="btn btn-drone">進入無人機足球 →</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 主軸四：無人機竹球 (S3) & 虛擬無人機足球 -->
-    <section id="pillar-drone" class="section section-drone">
-      <div class="container">
-        <div class="section-header">
-          <span class="pillar-badge badge-drone" data-i18n="drone.badge">主軸四｜空中科技競技場</span>
-          <h2 data-i18n="drone.title">🛸 無人機竹球 (S3) × 虛擬無人機足球</h2>
-          <p class="section-subtitle" data-i18n="drone.subtitle">
-            把無人機裝進安全球形保護框！先在「虛擬無人機足球模擬器」練好手感，再操控實體 S3 無人機竹球飛越球門得分！
-          </p>
-        </div>
-
-        <div class="drone-cards-grid">
-          <article class="drone-info-card">
-            <div class="drone-card-head">
-              <span class="drone-emoji">🎋</span>
-              <div>
-                <span class="box-tag tag-cyan" data-i18n="drone.s3Tag">實體飛控｜S3 課程</span>
-                <h3 data-i18n="drone.s3Title">無人機竹球課程（S3）</h3>
-              </div>
-            </div>
-            <p data-i18n="drone.s3Desc">將輕量四軸無人機包覆在彈性球形防護外框中，就算在室內碰撞也不怕摔傷！課程結合飛控技術與團隊戰術：</p>
-            <ul class="check-list">
-              <li data-i18n-html="drone.s3Li1">🎯 <strong>基礎飛控</strong>：定點懸停、直線加速、精準穿過空中圓環球門</li>
-              <li data-i18n-html="drone.s3Li2">⚽ <strong>3v3 團隊攻防</strong>：分工擔任「前鋒（進攻穿環）」與「守門員（阻擋防守）」</li>
-              <li data-i18n-html="drone.s3Li3">🔧 <strong>創客維修力</strong>：學會拆裝球框、更換螺旋槳葉與檢查馬達平衡</li>
-            </ul>
-          </article>
-
-          <article class="drone-info-card">
-            <div class="drone-card-head">
-              <span class="drone-emoji">🎮</span>
-              <div>
-                <span class="box-tag tag-cyan" data-i18n="drone.simTag">零損耗訓練｜線上模擬</span>
-                <h3 data-i18n="drone.simTitle">虛擬無人機足球（模擬器）</h3>
-              </div>
-            </div>
-            <p data-i18n="drone.simDesc">上場實飛前，先在電腦或平板模擬器練習！不用擔心摔壞機器，還能用手機掃描 QR code 變身虛擬遙控器：</p>
-            <ul class="check-list">
-              <li data-i18n-html="drone.simLi1">🕹️ <strong>四通道遙控手感</strong>：熟悉「油門升降、偏航轉向、前後左右平移」</li>
-              <li data-i18n-html="drone.simLi2">🏟️ <strong>FAI 虛擬競技場</strong>：免費練習穿越球門、急停閃避與賽後飛行回放</li>
-              <li data-i18n-html="drone.simLi3">📱 <strong>課堂連線對戰</strong>：支援老師開房間，全班分組進行 3v3 / 5v5 模擬對抗</li>
-            </ul>
-          </article>
-        </div>
-
-        <!-- 互動體驗：虛擬無人機足球練習場 -->
-        <div class="drone-sim-card">
-          <div class="box-header">
-            <span class="box-tag tag-cyan" data-i18n="drone.gameTag">🛸 現場模擬器</span>
-            <h3 data-i18n="drone.gameTitle">虛擬無人機足球：穿環進球大挑戰！</h3>
-            <p data-i18n="drone.gameDesc">使用方向鍵 / WASD，或點選下方虛擬遙控器按鈕，操控無人機竹球飛進發光球門 ⭕！累積進 3 球即可獲得「🛸 空中飛行員」徽章。</p>
-          </div>
-
-          <div class="drone-arena-wrap">
-            <div class="drone-stage" id="droneStage" aria-label="虛擬無人機足球場">
-              <div class="drone-hud">
-                <span><span data-i18n="drone.scoreLabel">進球數：</span><strong id="droneScoreText">0</strong> / 3</span>
-                <span id="droneGameMsg" data-i18n="drone.msgReady">準備起飛！瞄準發光球門 ⭕</span>
-              </div>
-              <div class="drone-goal" id="droneGoal" aria-hidden="true">⭕</div>
-              <div class="drone-obstacle" id="droneObstacle" aria-hidden="true">☁️</div>
-              <div class="drone-player" id="dronePlayer" aria-hidden="true">🛸</div>
-            </div>
-
-            <div class="drone-pad-panel">
-              <span class="control-label" data-i18n="drone.padLabel">🕹️ 虛擬遙控器（點擊或長按移動）：</span>
-              <div class="dpad-grid">
-                <div></div>
-                <button type="button" class="dpad-btn" data-dir="up" aria-label="Up">⬆️</button>
-                <div></div>
-                <button type="button" class="dpad-btn" data-dir="left" aria-label="Left">⬅️</button>
-                <button type="button" class="dpad-btn dpad-center" id="droneResetBtn" data-i18n="drone.resetBtn">重置</button>
-                <button type="button" class="dpad-btn" data-dir="right" aria-label="Right">➡️</button>
-                <div></div>
-                <button type="button" class="dpad-btn" data-dir="down" aria-label="Down">⬇️</button>
-                <div></div>
-              </div>
-              <p class="drone-tip" data-i18n="drone.padTip">💡 提示：也可以直接按鍵盤 ↑ ↓ ← → 或 W A S D 飛行喔！</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4-6 年級分齡學習地圖 & 免費資源總整理 -->
-    <section id="roadmap" class="section section-roadmap">
-      <div class="container">
-        <div class="section-header">
-          <span class="pillar-badge badge-roadmap" data-i18n="roadmap.badge">學習指南｜給學生與老師</span>
-          <h2 data-i18n="roadmap.title">🗺️ 國小 4–6 年級進階探險地圖</h2>
-          <p class="section-subtitle" data-i18n="roadmap.subtitle">不同年級可以怎麼玩？跟著這條路線圖，從入門一路升級成全能創客！</p>
-        </div>
-
-        <div class="roadmap-grid">
-          <article class="grade-card grade-4">
-            <div class="grade-badge" data-i18n="roadmap.g4Badge">四年級｜啟蒙探險家</div>
-            <h3 data-i18n="roadmap.g4Title">建立邏輯 × 動手初體驗</h3>
-            <ul>
-              <li data-i18n-html="roadmap.g4Li1">🧠 玩 <strong>Code.org</strong> 一小時玩程式、嘗試 <strong>Bebras</strong> 基礎題</li>
-              <li data-i18n-html="roadmap.g4Li2">🧩 用 <strong>Scratch</strong> 製作會動的姓名動畫與故事卡片</li>
-              <li data-i18n-html="roadmap.g4Li3">🛠️ 用<strong>徽章機</strong>與<strong>熱轉印</strong>完成個人專屬文創小物</li>
-            </ul>
-          </article>
-
-          <article class="grade-card grade-5">
-            <div class="grade-badge" data-i18n="roadmap.g5Badge">五年級｜創意工程師</div>
-            <h3 data-i18n="roadmap.g5Title">積木遊戲 × 數位建模</h3>
-            <ul>
-              <li data-i18n-html="roadmap.g5Li1">🧠 挑戰 <strong>Bebras Benjamin 組</strong>，練習拆解與演算法</li>
-              <li data-i18n-html="roadmap.g5Li2">🧩 用 <strong>Scratch + QUNO</strong> 寫出會感應燈光與聲音的互動裝置</li>
-              <li data-i18n-html="roadmap.g5Li3">🛠️ 用 <strong>Tinkercad</strong> 畫出 2D/3D 圖檔，體驗 <strong>xTool M2 雷雕</strong></li>
-            </ul>
-          </article>
-
-          <article class="grade-card grade-6">
-            <div class="grade-badge" data-i18n="roadmap.g6Badge">六年級｜小小發明家</div>
-            <h3 data-i18n="roadmap.g6Title">跨領域專題 × 競賽舞台</h3>
-            <ul>
-              <li data-i18n-html="roadmap.g6Li1">🧠 運用運算思維分析生活問題（例如水資源、環保議題）</li>
-              <li data-i18n-html="roadmap.g6Li2">🧩 組隊參加<strong>廣達游智盃</strong>，結合程式與故事發表作品</li>
-              <li data-i18n-html="roadmap.g6Li3">🛠️ 結合 <strong>A2LC 3D 列印</strong>與<strong>雷雕卡榫</strong>，打造完整機構專題！</li>
-            </ul>
-          </article>
-        </div>
-
-        <!-- 網路資源總覽表 -->
-        <div id="resources-hub" class="resources-hub">
-          <h3 data-i18n="hub.title">🌐 精選免費學習資源傳送門</h3>
-          <div class="hub-grid">
-            <a href="https://www.tinkercad.com/" target="_blank" rel="noopener noreferrer" class="hub-card">
-              <strong data-i18n="hub.h1Title">Tinkercad 雲端 3D 建模</strong>
-              <span data-i18n="hub.h1Desc">免費網頁版｜3D列印與雷雕 SVG 必備</span>
-            </a>
-            <a href="https://www.junyiacademy.org/" target="_blank" rel="noopener noreferrer" class="hub-card">
-              <strong data-i18n="hub.h2Title">均一教育平台（Scratch 專區）</strong>
-              <span data-i18n="hub.h2Desc">免費中文影片｜含 Google CS First 課程</span>
-            </a>
-            <a href="https://bebras.csie.ntnu.edu.tw/" target="_blank" rel="noopener noreferrer" class="hub-card">
-              <strong data-i18n="hub.h3Title">Bebras 國際運算思維挑戰賽</strong>
-              <span data-i18n="hub.h3Desc">免登入「牛刀小試」｜國小五六年級組</span>
-            </a>
-            <a href="https://market.cloud.edu.tw/" target="_blank" rel="noopener noreferrer" class="hub-card">
-              <strong data-i18n="hub.h4Title">教育部教育大市集</strong>
-              <span data-i18n="hub.h4Desc">教師教案寶庫｜搜尋「創客」「雷雕」「3D列印」</span>
-            </a>
-            <a href="https://www.flux3dp.com/" target="_blank" rel="noopener noreferrer" class="hub-card">
-              <strong data-i18n="hub.h5Title">FLUX 創客教案資源</strong>
-              <span data-i18n="hub.h5Desc">免費雷雕圖檔｜紙板自動機、動物棲息地</span>
-            </a>
-            <a href="https://www.quanta-edu.org/" target="_blank" rel="noopener noreferrer" class="hub-card">
-              <strong data-i18n="hub.h6Title">廣達文教基金會《游於智》</strong>
-              <span data-i18n="hub.h6Desc">游智盃簡章｜QUNO 教學與歷屆作品</span>
-            </a>
-          </div>
-        </div>
-      </div>
+    <section class="section">
+      <div class="container" data-showcase-key="overall"></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p data-i18n-html="footer.line1">🚀 <strong>科技創客探險基地</strong> — 依據科技創課課程架構（運算思維 × 積木程式 × 創客教室）為國小 4–6 年級規劃</p>
-      <p class="footer-note" data-i18n="footer.line2">建議使用電腦或平板瀏覽，搭配教室實作設備效果最佳！</p>
+    <div class="container">
+      <p><strong>科技創客探險基地</strong> — 運算思維 × 積木程式 × 創客教室 × 無人機足球</p>
+      <p>成果設定可於 <code>showcase-config.js</code> 統一管理</p>
     </div>
   </footer>
 
-  <!-- 徽章彈窗 -->
-  <div class="modal-backdrop" id="badgeModal" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-header">
-        <h3 id="modalTitle" data-i18n="modal.title">🏆 我的小小創客集章卡</h3>
-        <button type="button" class="close-modal-btn" id="closeBadgeModalBtn" aria-label="關閉視窗">✕</button>
-      </div>
-      <div class="modal-body">
-        <p data-i18n="modal.desc">完成三大主軸的互動任務，收集所有探險徽章吧！</p>
-        <div class="badges-showcase" id="badgesShowcase">
-          <!-- 由 app.js 動態渲染 -->
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-ghost" id="resetBadgesBtn" data-i18n="modal.reset">重新集章</button>
-        <button type="button" class="btn btn-primary" id="confirmBadgeModalBtn" data-i18n="modal.confirm">繼續探險</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="i18n.js"></script>
-  <script src="app.js"></script>
+  <script src="showcase-config.js"></script>
+  <script src="showcase.js"></script>
 </body>
 </html>
