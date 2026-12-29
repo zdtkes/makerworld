@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教學分享簡報｜科技創客探險基地</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f6f7f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef1f5;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-default: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --ct-color: #2563eb;
+      --ct-soft: #eff6ff;
+      --coding-color: #ea580c;
+      --coding-soft: #fff7ed;
+      --maker-color: #059669;
+      --maker-soft: #ecfdf5;
+      --drone-color: #0284c7;
+      --drone-soft: #f0f9ff;
+
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px -14px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      font-family: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-primary);
+      background: #e9edf2;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .icon-sm { width: 16px; height: 16px; }
+
+    /* 簡報舞台 */
+    .deck-viewport {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px 20px 72px;
+    }
+
+    .deck-stage {
+      position: relative;
+      width: min(1280px, 100%);
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 96px);
+      background: var(--bg-canvas);
+      background-image: radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border-radius: 20px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 28px 60px -24px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: clamp(28px, 4.2vw, 56px) clamp(32px, 4.8vw, 68px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(28px);
+      transition: opacity 380ms var(--ease), transform 420ms var(--ease);
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .slide.is-prev {
+      transform: translateX(-28px);
+    }
+
+    /* 共用頁首與頁尾 */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .slide-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .accent-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--text-primary);
+    }
+    .dot-ct { background: var(--ct-color); }
+    .dot-coding { background: var(--coding-color); }
+    .dot-maker { background: var(--maker-color); }
+    .dot-drone { background: var(--drone-color); }
+
+    .slide-page-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .slide h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 3.8vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .slide h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 2.5vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .slide-lead {
+      margin: 0 0 24px;
+      font-size: clamp(0.95rem, 1.35vw, 1.12rem);
+      color: var(--text-secondary);
+      max-width: 62ch;
+      line-height: 1.65;
+    }
+
+    /* 封面 */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .cover-media {
+      height: 100%;
+      max-height: 460px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-default);
+      box-shadow: var(--shadow-card);
+      background: #e9ecf0;
+    }
+    .cover-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-meta {
+      display: flex;
+      gap: 24px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-default);
+    }
+    .cover-meta strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .cover-meta span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* 網格卡片 */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+    .b-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .b-card.bar-ct::before,
+    .b-card.bar-coding::before,
+    .b-card.bar-maker::before,
+    .b-card.bar-drone::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+    }
+    .b-card.bar-ct::before { background: var(--ct-color); }
+    .b-card.bar-coding::before { background: var(--coding-color); }
+    .b-card.bar-maker::before { background: var(--maker-color); }
+    .b-card.bar-drone::before { background: var(--drone-color); }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .icon-box.is-ct { background: var(--ct-soft); color: var(--ct-color); }
+    .icon-box.is-coding { background: var(--coding-soft); color: var(--coding-color); }
+    .icon-box.is-maker { background: var(--maker-soft); color: var(--maker-color); }
+    .icon-box.is-drone { background: var(--drone-soft); color: var(--drone-color); }
+
+    .b-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .b-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .b-card ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .b-card li + li { margin-top: 3px; }
+
+    .card-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 資源列 */
+    .res-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .res-strip.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .res-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+    }
+    .res-chip:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .res-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 相簿卡片 */
+    .album-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 220ms var(--ease), border-color 220ms var(--ease);
+    }
+    .album-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+    .album-card .thumb {
+      aspect-ratio: 16 / 10;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .album-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .album-card .meta {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .album-card strong {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    /* 按鈕 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--text-primary);
+      color: #ffffff;
+      transition: transform 180ms var(--ease), background-color 180ms var(--ease);
+    }
+    .btn:hover { transform: translateY(-1px); background: #1e293b; }
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+    }
+    .btn-outline:hover { background: var(--bg-subtle); }
+
+    /* 底部控制列 */
+    .deck-controls {
+      position: fixed;
+      inset: auto 0 0 0;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-default);
+      z-index: 40;
+    }
+
+    .progress-track {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--text-primary);
+      transition: width 320ms var(--ease);
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      min-width: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-default);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .ctrl-btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+    .ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .ctrl-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .ctrl-counter {
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    /* 結尾置中 */
+    .closing-box {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .closing-box .slide-lead {
+      margin: 0 auto 28px;
+    }
+    .closing-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* 列印輸出為 PDF */
+    @media print {
+      @page { size: landscape; margin: 0; }
+      html, body { height: auto; overflow: visible; background: #ffffff; }
+      .deck-viewport { display: block; padding: 0; height: auto; }
+      .deck-stage {
+        width: 100%;
+        max-height: none;
+        aspect-ratio: auto;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background: #ffffff;
+      }
+      .slide {
+        position: relative;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto;
+        width: 100%;
+        height: 100vh;
+        page-break-after: always;
+        background: var(--bg-canvas);
+      }
+      .deck-controls { display: none; }
+    }
+
+    @media (max-width: 820px) {
+      html, body { overflow: auto; }
+      .deck-viewport { display: block; padding: 12px 12px 76px; height: auto; }
+      .deck-stage { aspect-ratio: auto; max-height: none; min-height: 75vh; }
+      .slide { position: relative; display: none; transform: none; opacity: 1; padding: 24px 20px; }
+      .slide.is-active { display: flex; }
+      .cover-grid, .grid-4, .grid-3, .grid-2, .res-strip, .res-strip.cols-3 {
+        grid-template-columns: 1fr;
+      }
+      .ctrl-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div class="deck-stage" id="deck">
+
+      <!-- Slide 1: 封面 -->
+      <section class="slide is-active" data-title="封面">
+        <div class="slide-top">
+          <span class="slide-label"><span class="accent-dot"></span>教學分享簡報</span>
+          <span class="slide-page-num">01 / 09</span>
+        </div>
+        <div class="slide-body">
+          <div class="cover-grid">
+            <div>
+              <h1>科技創客探險基地</h1>
+              <p class="slide-lead">
+                國小 4–6 年級科技課程實踐分享：結合運算思維、積木程式、數位製造與無人機足球的四大模組教學架構。
+              </p>
+              <a href="index.html" class="btn">
+                瀏覽課程網站
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+              <div class="cover-meta">
+                <div><strong>4</strong><span>課程模組</span></div>
+                <div><strong>4–6</strong><span>適用年級</span></div>
+                <div><strong>3</strong><span>活動相簿</span></div>
+              </div>
+            </div>
+            <div class="cover-media">
+              <img src="assets/hero-lab.jpg" alt="科技創客教室桌面實景" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: 課程總覽 -->
+      <section class="slide" data-title="課程架構總覽">
+        <div class="slide-top">
+          <span class="slide-label"><span class="accent-dot"></span>課程架構總覽</span>
+          <span class="slide-page-num">02 / 09</span>
+        </div>
+        <div class="slide-body">
+          <h2>由思考到實作的四階段學習路徑</h2>
+          <p class="slide-lead">先建立邏輯與問題解決習慣，再逐步銜接程式創作、實體製造與空中團隊競技。</p>
+          <div class="grid-4">
+            <div class="b-card bar-ct">
+              <span class="icon-box is-ct">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>
+              </span>
+              <span class="card-kicker">MODULE 01</span>
+              <h3>運算思維</h3>
+              <p>問題拆解、模式辨識、抽象化與演算法思考基礎。</p>
+            </div>
+            <div class="b-card bar-coding">
+              <span class="icon-box is-coding">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+              </span>
+              <span class="card-kicker">MODULE 02</span>
+              <h3>積木程式</h3>
+              <p>Scratch 動畫遊戲、QUNO 軟硬體互動與游智盃競賽。</p>
+            </div>
+            <div class="b-card bar-maker">
+              <span class="icon-box is-maker">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </span>
+              <span class="card-kicker">MODULE 03</span>
+              <h3>創客教室</h3>
+              <p>xTool M2 雷雕、A2LC 3D 列印、熱轉印與徽章製作。</p>
+            </div>
+            <div class="b-card bar-drone">
+              <span class="icon-box is-drone">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/></svg>
+              </span>
+              <span class="card-kicker">MODULE 04</span>
+              <h3>無人機足球</h3>
+              <p>S3 實體竹球飛控搭配虛擬模擬器雙軌訓練。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: 運算思維 -->
+      <section class="slide" data-title="運算思維">
+        <div class="slide-top">
+          <span class="slide-label"><span class="accent-dot dot-ct"></span>模組 01 · 運算思維</span>
+          <span class="slide-page-num">03 / 09</span>
+        </div>
+        <div class="slide-body">
+          <h2>寫程式之前，先建立邏輯思考習慣</h2>
+          <p class="slide-lead">透過生活情境與免登入線上解謎平台，讓學生練習四大核心運算思維能力。</p>
+          <div class="grid-4">
+            <div class="b-card bar-ct">
+              <span class="card-kicker">STEP 01</span>
+              <h3>問題拆解</h3>
+              <p>把大難題切成可分工的小任務，如籌備園遊會流程。</p>
+            </div>
+            <div class="b-card bar-ct">
+              <span class="card-kicker">STEP 02</span>
+              <h3>模式辨識</h3>
+              <p>觀察重複出現的規律，快速分類並預測結果。</p>
+            </div>
+            <div class="b-card bar-ct">
+              <span class="card-kicker">STEP 03</span>
+              <h3>抽象化</h3>
+              <p>去蕪存菁抓住重點，如捷運路線圖的簡化表達。</p>
+            </div>
+            <div class="b-card bar-ct">
+              <span class="card-kicker">STEP 04</span>
+              <h3>演算法</h3>
+              <p>撰寫清楚、有順序且可執行的解題步驟。</p>
+            </div>
+          </div>
+          <div class="res-strip">
+            <a class="res-chip" href="https://bebras.csie.ntnu.edu.tw/" target="_blank" rel="noopener noreferrer"><span>Bebras 國際運算思維挑戰賽（Benjamin 組）</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="res-chip" href="https://fustyles.github.io/competition/" target="_blank" rel="noopener noreferrer"><span>fustyles 運算思維與競賽練習網</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="res-chip" href="https://demo.csie.ntnu.edu.tw/" target="_blank" rel="noopener noreferrer"><span>臺師大資工 Demo 展示系統</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="res-chip" href="https://code.org/hourofcode" target="_blank" rel="noopener noreferrer"><span>Code.org 一小時玩程式</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: 積木程式 -->
+      <section class="slide" data-title="積木程式">
+        <div class="slide-top">
+          <span class="slide-label"><span class="accent-dot dot-coding"></span>模組 02 · 積木程式</span>
+          <span class="slide-page-num">04 / 09</span>
+        </div>
+        <div class="slide-body">
+          <h2>Scratch × QUNO × 國際教育跨域整合</h2>
+          <p class="slide-lead">從螢幕內的動畫遊戲出發，延伸到電子感測互動、全國競賽與跨文化議題。</p>
+          <div class="grid-3">
+            <div class="b-card bar-coding">
+              <h3>Scratch 創意動畫遊戲</h3>
+              <ul>
+                <li>會跳舞的名字與生日賀卡</li>
+                <li>自製關卡與計分小遊戲</li>
+                <li>結合數學概念的幾何繪圖</li>
+              </ul>
+            </div>
+            <div class="b-card bar-coding">
+              <h3>QUNO 軟硬體互動</h3>
+              <ul>
+                <li>RGB 全彩 LED 燈光變化</li>
+                <li>超音波距離感測與警報器</li>
+                <li>伺服馬達控制紙板機關</li>
+              </ul>
+            </div>
+            <div class="b-card bar-coding">
+              <h3>廣達游智盃競賽</h3>
+              <ul>
+                <li>結合生活與家鄉河流議題</li>
+                <li>動畫製作與互動遊戲設計</li>
+                <li>現場實作與口頭發表訓練</li>
+              </ul>
+            </div>
+          </div>
+          <div class="res-strip cols-3">
+            <a class="res-chip" href="https://scratch.mit.edu/" target="_blank" rel="noopener noreferrer"><span>Scratch 3.0 官網</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="res-chip" href="https://zdtkes.github.io/class/" target="_blank" rel="noopener noreferrer"><span>廣達游智盃 × Scratch × 國際教育</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="res-chip" href="https://drive.google.com/drive/folders/1FQ267yAxNMpQIUtWGzPEmLdv-T9glocq?usp=sharing" target="_blank" rel="noopener noreferrer"><span>Scratch 學生作品展示區</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: 創客教室 -->
+      <section class="slide" data-title="創客教室">
+        <div class="slide-top">
+          <span class="slide-label"><span class="accent-dot dot-maker"></span>模組 03 · 創客教室</span>
+          <span class="slide-page-num">05 / 09</span>
+        </div>
+        <div class="slide-body">
+          <h2>四大數位製造設備與安全原則</h2>
+          <p class="slide-lead">搭配專屬線上操作教學網頁，讓學生將數位設計安全地轉化為實體作品。</p>
+          <div class="grid-2">
+            <div class="b-card bar-maker">
+              <span class="card-kicker">減法製造 · 切割 × 雕刻</span>
+              <h3>xTool M2 雷射雕刻機</h3>
+              <p>木板與壓克力精準切割雕刻，製作鑰匙圈、名牌與卡榫結構。</p>
+              <div class="res-strip" style="grid-template-columns:1fr;margin-top:12px;">
+                <a class="res-chip" href="https://zdtkes.github.io/xtoolm2/" target="_blank" rel="noopener noreferrer"><span>zdtkes.github.io/xtoolm2/</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+              </div>
+            </div>
+            <div class="b-card bar-maker">
+              <span class="card-kicker">加法製造 · 立體堆疊</span>
+              <h3>A2LC 3D 列印機</h3>
+              <p>結合 Tinkercad 建模，列印專屬吊飾、公仔與專題機構零件。</p>
+              <div class="res-strip" style="grid-template-columns:1fr;margin-top:12px;">
+                <a class="res-chip" href="https://zdtkes.github.io/a2l/" target="_blank" rel="noopener noreferrer"><span>zdtkes.github.io/a2l/</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+              </div>
+            </div>
+            <div class="b-card bar-maker">
+              <span class="card-kicker">文創布品 × 快速手作</span>
+              <h3>熱轉印機 &amp; 徽章機</h3>
+              <p>將學生原創插畫轉印至帆布袋、杯墊，或壓製亮面專屬胸章。</p>
+            </div>
+            <div class="b-card bar-maker">
+              <span class="card-kicker">安全守則</span>
+              <h3>創客安全三原則</h3>
+              <ul>
+                <li>運作中不強行開蓋，確認排煙正常</li>
+                <li>禁用 PVC 等含氯塑膠材料</li>
+                <li>高溫加熱步驟由老師協助操作</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: 無人機足球 -->
+      <section class="slide" data-title="無人機足球">
+        <div class="slide-top">
+          <span class="slide-label"><span class="accent-dot dot-drone"></span>模組 04 · 無人機足球</span>
+          <span class="slide-page-num">06 / 09</span>
+        </div>
+        <div class="slide-body">
+          <h2>S3 實體飛控 × 虛擬模擬器雙軌訓練</h2>
+          <p class="slide-lead">先在電腦或平板進行零損耗模擬練習，再安全操控球形保護框無人機展開團隊競技。</p>
+          <div class="grid-2">
+            <div class="b-card bar-drone">
+              <span class="card-kicker">實體飛控 · S3 課程</span>
+              <h3>無人機竹球實作</h3>
+              <ul>
+                <li>定點懸停、直線加速與穿環飛控練習</li>
+                <li>前鋒進攻與守門員防守戰術分工</li>
+                <li>球框拆裝、槳葉更換與簡易維修</li>
+              </ul>
+            </div>
+            <div class="b-card bar-drone">
+              <span class="card-kicker">零損耗訓練 · 線上模擬</span>
+              <h3>虛擬無人機足球模擬器</h3>
+              <ul>
+                <li>熟悉四通道油門、偏航與平移控制</li>
+                <li>掌握穿越球門與急停閃避節奏</li>
+                <li>支援課堂分組 3v3 / 5v5 模擬對戰</li>
+              </ul>
+            </div>
+          </div>
+          <div class="res-strip cols-3">
+            <a class="res-chip" href="https://drone.sean.cat/drone-soccer?utm_source=fb-soccer" target="_blank" rel="noopener noreferrer"><span>Sean 無人機足球模擬器</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="res-chip" href="https://fustyles.github.io/drone_soccer_game/" target="_blank" rel="noopener noreferrer"><span>法蘭斯老師版模擬器</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="res-chip" href="https://github.com/fustyles/drone_soccer_game" target="_blank" rel="noopener noreferrer"><span>GitHub 開源專案</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: 課堂活動花絮 -->
+      <section class="slide" data-title="課堂活動實錄">
+        <div class="slide-top">
+          <span class="slide-label"><span class="accent-dot"></span>課堂活動實錄</span>
+          <span class="slide-page-num">07 / 09</span>
+        </div>
+        <div class="slide-body">
+          <h2>精選 Google 相簿紀錄</h2>
+          <p class="slide-lead">點擊任一相簿卡片，即可直接開啟完整的課堂與競賽照片集。</p>
+          <div class="grid-3">
+            <a class="album-card" href="https://photos.app.goo.gl/t8v4WYUHQhCTFQba9" target="_blank" rel="noopener noreferrer">
+              <div class="thumb"><img src="assets/albums/album-1.jpg" alt="scratch 課程" /></div>
+              <div class="meta"><strong>scratch 課程</strong><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+            </a>
+            <a class="album-card" href="https://photos.app.goo.gl/hZqmvsnFnGoYiK8U9" target="_blank" rel="noopener noreferrer">
+              <div class="thumb"><img src="assets/albums/album-2.jpg" alt="scratch 課程 結合國際教育" /></div>
+              <div class="meta"><strong>scratch 課程 結合國際教育</strong><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+            </a>
+            <a class="album-card" href="https://photos.app.goo.gl/dVR8KXMqLeY1Ng1N8" target="_blank" rel="noopener noreferrer">
+              <div class="thumb"><img src="assets/albums/album-3.jpg" alt="pagamo 慈濟盃校園賽" /></div>
+              <div class="meta"><strong>pagamo 慈濟盃校園賽</strong><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: 成果展示與維護架構 -->
+      <section class="slide" data-title="網站與成果架構">
+        <div class="slide-top">
+          <span class="slide-label"><span class="accent-dot"></span>數位化經營與維護</span>
+          <span class="slide-page-num">08 / 09</span>
+        </div>
+        <div class="slide-body">
+          <h2>一個入口整合課程、資源與學生作品</h2>
+          <p class="slide-lead">網站採純靜態 HTML / CSS / JS 設計，可直接部署至 GitHub Pages，老師維護零門檻。</p>
+          <div class="grid-3">
+            <div class="b-card">
+              <span class="card-kicker">01 · 單一設定檔</span>
+              <h3>showcase-config.js</h3>
+              <p>只要填入 Google 相簿或 Drive 資料夾網址與縮圖，首頁自動更新卡片與格線預覽。</p>
+            </div>
+            <div class="b-card">
+              <span class="card-kicker">02 · 分頁清楚俐落</span>
+              <h3>四大主題獨立頁面</h3>
+              <p>學生上課時一鍵切換對應模組，避免資訊干擾；家長也能快速掌握學習內容。</p>
+            </div>
+            <div class="b-card">
+              <span class="card-kicker">03 · 永續可攜</span>
+              <h3>本地縮圖與開源資源</h3>
+              <p>封面縮圖直接保存於專案 <code>assets/</code> 中，不擔心外部圖床失效，並結合公開免費教學平台。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9: 結語與 Q&A -->
+      <section class="slide" data-title="結語與交流">
+        <div class="slide-top">
+          <span class="slide-label"><span class="accent-dot"></span>感謝聆聽</span>
+          <span class="slide-page-num">09 / 09</span>
+        </div>
+        <div class="slide-body">
+          <div class="closing-box">
+            <h1>讓科技成為孩子探索世界的工具</h1>
+            <p class="slide-lead">
+              歡迎交流運算思維、Scratch × 國際教育、創客設備教學與無人機足球課程經驗。
+            </p>
+            <div class="closing-actions">
+              <a href="index.html" class="btn">
+                返回課程首頁
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <button type="button" class="btn btn-outline" id="printBtn">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                列印 / 另存 PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="deck-controls" aria-label="簡報控制列">
+    <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="ctrl-group">
+      <button type="button" class="ctrl-btn" id="prevBtn" aria-label="上一頁">← 上一頁</button>
+      <span class="ctrl-counter" id="counter">01 / 09</span>
+      <button type="button" class="ctrl-btn" id="nextBtn" aria-label="下一頁">下一頁 →</button>
+    </div>
+    <span class="ctrl-hint">鍵盤 ← / → 或空白鍵切換 · F 全螢幕 · Ctrl+P 匯出 PDF</span>
+    <div class="ctrl-group">
+      <button type="button" class="ctrl-btn" id="fsBtn" aria-label="切換全螢幕">全螢幕</button>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const counter = document.getElementById('counter');
+      const progressBar = document.getElementById('progressBar');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const fsBtn = document.getElementById('fsBtn');
+      const printBtn = document.getElementById('printBtn');
+      let current = 0;
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      function go(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => {
+          s.classList.toggle('is-active', i === current);
+          s.classList.toggle('is-prev', i < current);
+        });
+        counter.textContent = `${pad(current + 1)} / ${pad(total)}`;
+        progressBar.style.width = `${((current + 1) / total) * 100}%`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === total - 1;
+      }
+
+      prevBtn.addEventListener('click', () => go(current - 1));
+      nextBtn.addEventListener('click', () => go(current + 1));
+      printBtn.addEventListener('click', () => window.print());
+
+      fsBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          go(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          go(current - 1);
+        } else if (e.key === 'Home') {
+          go(0);
+        } else if (e.key === 'End') {
+          go(total - 1);
+        } else if (e.key.toLowerCase() === 'f') {
+          fsBtn.click();
+        }
+      });
+
+      // Touch swipe support
+      let startX = null;
+      document.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 50) go(current + (dx < 0 ? 1 : -1));
+        startX = null;
+      }, { passive: true });
+
+      go(0);
+    })();
+  </script>
+</body>
+</html>
