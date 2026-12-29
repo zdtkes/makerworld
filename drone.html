@@ -7,14 +7,16 @@
   <meta name="description" content="課程四：無人機足球 — S3 無人機竹球實飛訓練與虛擬無人機足球模擬器。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <span class="brand-badge" aria-hidden="true">🚀</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        </span>
         <span class="brand-text">
           <strong>科技創客探險基地</strong>
           <small>國小 4–6 年級科技課程</small>
@@ -22,11 +24,11 @@
       </a>
 
       <nav class="main-nav" aria-label="主導覽">
-        <a href="index.html" class="nav-link">🏠 首頁</a>
-        <a href="ct.html" class="nav-link nav-ct">🧠 運算思維</a>
-        <a href="coding.html" class="nav-link nav-coding">🧩 積木程式</a>
-        <a href="maker.html" class="nav-link nav-maker">🛠️ 創客教室</a>
-        <a href="drone.html" class="nav-link nav-drone active">🛸 無人機足球</a>
+        <a href="index.html" class="nav-link">首頁</a>
+        <a href="ct.html" class="nav-link nav-ct">運算思維</a>
+        <a href="coding.html" class="nav-link nav-coding">積木程式</a>
+        <a href="maker.html" class="nav-link nav-maker">創客教室</a>
+        <a href="drone.html" class="nav-link nav-drone active">無人機足球</a>
       </nav>
     </div>
   </header>
@@ -34,23 +36,36 @@
   <main>
     <section class="page-hero hero-drone">
       <div class="container">
-        <span class="pill-tag">課程四｜空中科技競技場</span>
-        <h1>🛸 無人機竹球 (S3) × 虛擬無人機足球</h1>
-        <p>
-          把無人機裝進安全球形保護框！先透過虛擬模擬器練好遙控手感，再操控實體 S3 無人機竹球飛越球門得分。
-        </p>
+        <div class="page-hero-inner">
+          <div class="page-hero-head">
+            <span class="icon-box is-drone" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/></svg>
+            </span>
+            <span class="page-hero-label">課程 04 · 空中科技競技場</span>
+          </div>
+          <h1>無人機竹球 (S3) × 虛擬無人機足球</h1>
+          <p>
+            把無人機裝進安全球形保護框！先透過虛擬模擬器練好遙控手感，再操控實體 S3 無人機竹球飛越球門得分。
+          </p>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <h2 class="section-title">課程雙軌訓練</h2>
-        <p class="section-desc">零損耗模擬練習搭配實體飛控，培養空間感與團隊合作。</p>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">課程雙軌訓練</h2>
+            <p class="section-desc">零損耗模擬練習搭配實體飛控，培養空間感與團隊合作。</p>
+          </div>
+        </div>
 
         <div class="grid-2">
           <article class="card">
-            <div class="card-icon">🎋</div>
-            <span class="card-tag">實體飛控｜S3 課程</span>
+            <span class="icon-box is-drone" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            </span>
+            <span class="card-meta">實體飛控 · S3 課程</span>
             <h3>無人機竹球課程（S3）</h3>
             <p>輕量四軸無人機包覆於彈性球形防護外框中，適合室內安全飛行與團隊對抗。</p>
             <ul class="simple-list">
@@ -61,8 +76,10 @@
           </article>
 
           <article class="card">
-            <div class="card-icon">🎮</div>
-            <span class="card-tag">零損耗訓練｜線上模擬</span>
+            <span class="icon-box is-drone" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+            </span>
+            <span class="card-meta">零損耗訓練 · 線上模擬</span>
             <h3>虛擬無人機足球模擬器</h3>
             <p>實飛前先在電腦或平板進行模擬訓練，熟悉四通道遙控操作與比賽規則。</p>
             <ul class="simple-list">
@@ -70,8 +87,11 @@
               <li>熟悉穿越球門與急停閃避節奏</li>
               <li>支援課堂分組進行 3v3 / 5v5 模擬對戰</li>
             </ul>
-            <div style="margin-top: 16px;">
-              <a href="https://drone.sean.cat/drone-soccer?utm_source=fb-soccer" target="_blank" rel="noopener noreferrer" class="btn btn-drone">🎮 開啟無人機足球模擬器 ↗</a>
+            <div class="card-footer">
+              <a href="https://drone.sean.cat/drone-soccer?utm_source=fb-soccer" target="_blank" rel="noopener noreferrer" class="btn btn-drone">
+                開啟無人機足球模擬器
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
             </div>
           </article>
         </div>
@@ -80,24 +100,38 @@
 
     <section class="section">
       <div class="container">
-        <h2 class="section-title">延伸模擬器與開源資源</h2>
-        <p class="section-desc">無人機足球模擬器（法蘭斯老師版本）。</p>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">延伸模擬器與開源資源</h2>
+            <p class="section-desc">無人機足球模擬器（法蘭斯老師版本）。</p>
+          </div>
+        </div>
 
         <div class="link-grid">
           <a href="https://fustyles.github.io/drone_soccer_game/" target="_blank" rel="noopener noreferrer" class="link-item">
-            <div>
-              <strong>🎮 無人機足球模擬器（法蘭斯老師版）</strong>
-              <small>線上遊戲體驗，免安裝開啟即玩</small>
-            </div>
-            <span class="link-arrow">↗</span>
+            <span class="link-item-main">
+              <span class="link-item-icon" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+              </span>
+              <span>
+                <strong>無人機足球模擬器（法蘭斯老師版）</strong>
+                <small>線上遊戲體驗，免安裝開啟即玩</small>
+              </span>
+            </span>
+            <svg class="icon icon-sm link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
           </a>
 
           <a href="https://github.com/fustyles/drone_soccer_game" target="_blank" rel="noopener noreferrer" class="link-item">
-            <div>
-              <strong>💻 GitHub 開源專案</strong>
-              <small>fustyles / drone_soccer_game 原始碼與說明</small>
-            </div>
-            <span class="link-arrow">↗</span>
+            <span class="link-item-main">
+              <span class="link-item-icon" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <span>
+                <strong>GitHub 開源專案</strong>
+                <small>fustyles / drone_soccer_game 原始碼與說明</small>
+              </span>
+            </span>
+            <svg class="icon icon-sm link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
           </a>
         </div>
       </div>
@@ -105,9 +139,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="container footer-inner">
       <p><strong>科技創客探險基地</strong> — 無人機足球分頁</p>
-      <p><a href="index.html">← 返回首頁</a></p>
+      <a href="index.html">← 返回首頁</a>
     </div>
   </footer>
 </body>

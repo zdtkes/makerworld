@@ -12,8 +12,8 @@
 
 window.SHOWCASE_CONFIG = {
   overall: {
-    title: "📸 科技創課綜合成果展示",
-    description: "彙整 4–6 年級學生在運算思維、積木程式、創客教室與無人機足球的精彩學習紀錄。",
+    title: "課程成果與活動相簿",
+    description: "4–6 年級學生於課堂實作與競賽的精彩紀錄。",
     driveFolderUrl: "https://drive.google.com/drive/folders/1FQ267yAxNMpQIUtWGzPEmLdv-T9glocq?usp=sharing",
     driveEmbedId: "1FQ267yAxNMpQIUtWGzPEmLdv-T9glocq",
     photosAlbums: [

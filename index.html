@@ -4,17 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>科技創客探險基地｜國小 4–6 年級科技課程</title>
-  <meta name="description" content="國小 4–6 年級科技創課課程總覽：運算思維、積木程式、創客教室與無人機足球，並預留 Google Drive / Google 相簿成果展示。" />
+  <meta name="description" content="國小 4–6 年級科技創課課程總覽：運算思維、積木程式、創客教室與無人機足球，並彙整活動相簿與學生作品。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <span class="brand-badge" aria-hidden="true">🚀</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        </span>
         <span class="brand-text">
           <strong>科技創客探險基地</strong>
           <small>國小 4–6 年級科技課程</small>
@@ -22,82 +24,139 @@
       </a>
 
       <nav class="main-nav" aria-label="主導覽">
-        <a href="index.html" class="nav-link active">🏠 首頁</a>
-        <a href="ct.html" class="nav-link nav-ct">🧠 運算思維</a>
-        <a href="coding.html" class="nav-link nav-coding">🧩 積木程式</a>
-        <a href="maker.html" class="nav-link nav-maker">🛠️ 創客教室</a>
-        <a href="drone.html" class="nav-link nav-drone">🛸 無人機足球</a>
+        <a href="index.html" class="nav-link active">首頁</a>
+        <a href="ct.html" class="nav-link nav-ct">運算思維</a>
+        <a href="coding.html" class="nav-link nav-coding">積木程式</a>
+        <a href="maker.html" class="nav-link nav-maker">創客教室</a>
+        <a href="drone.html" class="nav-link nav-drone">無人機足球</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="page-hero">
-      <div class="container">
-        <span class="pill-tag">✨ 國小 4–6 年級科技創課</span>
-        <h1>動腦想邏輯、動手做創意</h1>
-        <p>
-          將課程拆分為四大主題網頁：運算思維、積木程式、創客教室與無人機足球，元素簡潔好操作，並預留 Google Drive 與 Google 相簿成果展示區。
-        </p>
+    <section class="hero-section">
+      <div class="container hero-bento">
+        <div class="hero-copy-card">
+          <div>
+            <span class="hero-kicker">
+              <span class="hero-kicker-dot" aria-hidden="true"></span>
+              國小 4–6 年級科技創課
+            </span>
+            <h1>動腦想邏輯、<br />動手做創意</h1>
+            <p class="hero-lead">
+              從運算思維、積木程式設計到數位製造與無人機足球競技，讓孩子在真實專題中培養解決問題的科技素養。
+            </p>
+          </div>
+
+          <div>
+            <div class="hero-actions">
+              <a href="#courses" class="btn btn-primary">瀏覽四大課程</a>
+              <a href="#showcase" class="btn btn-outline">活動相簿與作品</a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <strong class="tabular-nums">4</strong>
+                <span>主題課程模組</span>
+              </div>
+              <div class="hero-stat">
+                <strong class="tabular-nums">4–6</strong>
+                <span>適用年級</span>
+              </div>
+              <div class="hero-stat">
+                <strong class="tabular-nums">3</strong>
+                <span>精選活動相簿</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media-card">
+          <img src="assets/hero-lab.jpg" alt="科技創客教室桌面：3D 列印機、雷雕木作拼圖、無人機足球框與邏輯積木" />
+        </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="courses">
       <div class="container">
-        <h2 class="section-title">四大課程分頁</h2>
-        <p class="section-desc">點選任一張卡片，進入該課程的專屬網頁。</p>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">四大課程模組</h2>
+            <p class="section-desc">點選任一模組進入專屬課程頁面與學習資源。</p>
+          </div>
+        </div>
 
         <div class="grid-4">
           <article class="card feature-card theme-ct">
             <div>
-              <div class="card-icon">🧠</div>
-              <span class="card-tag">課程一</span>
+              <span class="icon-box is-ct" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 18v-5"/></svg>
+              </span>
+              <span class="card-meta tabular-nums">01</span>
               <h3>運算思維</h3>
               <p>從生活故事與 Bebras 挑戰培養拆解、模式辨識、抽象化與演算法能力。</p>
             </div>
-            <a href="ct.html" class="btn btn-ct">進入運算思維 →</a>
+            <a href="ct.html" class="btn-link">
+              進入運算思維
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
           </article>
 
           <article class="card feature-card theme-coding">
             <div>
-              <div class="card-icon">🧩</div>
-              <span class="card-tag">課程二</span>
+              <span class="icon-box is-coding" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+              </span>
+              <span class="card-meta tabular-nums">02</span>
               <h3>積木程式</h3>
               <p>透過 Scratch 創作動畫遊戲，結合 QUNO 軟硬體互動並挑戰廣達游智盃。</p>
             </div>
-            <a href="coding.html" class="btn btn-coding">進入積木程式 →</a>
+            <a href="coding.html" class="btn-link">
+              進入積木程式
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
           </article>
 
           <article class="card feature-card theme-maker">
             <div>
-              <div class="card-icon">🛠️</div>
-              <span class="card-tag">課程三</span>
+              <span class="icon-box is-maker" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </span>
+              <span class="card-meta tabular-nums">03</span>
               <h3>創客教室</h3>
               <p>操作 xTool M2 雷雕機、A2LC 3D 列印機、熱轉印機與徽章機實現創意。</p>
             </div>
-            <a href="maker.html" class="btn btn-maker">進入創客教室 →</a>
+            <a href="maker.html" class="btn-link">
+              進入創客教室
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
           </article>
 
           <article class="card feature-card theme-drone">
             <div>
-              <div class="card-icon">🛸</div>
-              <span class="card-tag">課程四</span>
+              <span class="icon-box is-drone" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/></svg>
+              </span>
+              <span class="card-meta tabular-nums">04</span>
               <h3>無人機足球</h3>
               <p>結合 S3 無人機竹球實飛與虛擬無人機足球模擬器，體驗空中團隊競技。</p>
             </div>
-            <a href="drone.html" class="btn btn-drone">進入無人機足球 →</a>
+            <a href="drone.html" class="btn-link">
+              進入無人機足球
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="showcase">
       <div class="container" data-showcase-key="overall"></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="container footer-inner">
       <p><strong>科技創客探險基地</strong> — 運算思維 × 積木程式 × 創客教室 × 無人機足球</p>
       <p>成果設定可於 <code>showcase-config.js</code> 統一管理</p>
     </div>

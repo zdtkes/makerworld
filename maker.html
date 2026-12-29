@@ -7,14 +7,16 @@
   <meta name="description" content="課程三：創客教室 — xTool M2 雷雕機、A2LC 3D 列印機、熱轉印機與徽章機。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <span class="brand-badge" aria-hidden="true">🚀</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        </span>
         <span class="brand-text">
           <strong>科技創客探險基地</strong>
           <small>國小 4–6 年級科技課程</small>
@@ -22,11 +24,11 @@
       </a>
 
       <nav class="main-nav" aria-label="主導覽">
-        <a href="index.html" class="nav-link">🏠 首頁</a>
-        <a href="ct.html" class="nav-link nav-ct">🧠 運算思維</a>
-        <a href="coding.html" class="nav-link nav-coding">🧩 積木程式</a>
-        <a href="maker.html" class="nav-link nav-maker active">🛠️ 創客教室</a>
-        <a href="drone.html" class="nav-link nav-drone">🛸 無人機足球</a>
+        <a href="index.html" class="nav-link">首頁</a>
+        <a href="ct.html" class="nav-link nav-ct">運算思維</a>
+        <a href="coding.html" class="nav-link nav-coding">積木程式</a>
+        <a href="maker.html" class="nav-link nav-maker active">創客教室</a>
+        <a href="drone.html" class="nav-link nav-drone">無人機足球</a>
       </nav>
     </div>
   </header>
@@ -34,50 +36,75 @@
   <main>
     <section class="page-hero hero-maker">
       <div class="container">
-        <span class="pill-tag">課程三｜數位製造工坊</span>
-        <h1>🛠️ 創客教室：把螢幕裡的設計變成真的</h1>
-        <p>
-          認識教室裡的四大數位製造設備！從電腦繪圖設計開始，親手完成雷射雕刻、3D 列印、熱轉印與專屬胸章。
-        </p>
+        <div class="page-hero-inner">
+          <div class="page-hero-head">
+            <span class="icon-box is-maker" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </span>
+            <span class="page-hero-label">課程 03 · 數位製造工坊</span>
+          </div>
+          <h1>創客教室：把螢幕裡的設計變成真的</h1>
+          <p>
+            認識教室裡的四大數位製造設備！從電腦繪圖設計開始，親手完成雷射雕刻、3D 列印、熱轉印與專屬胸章。
+          </p>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <h2 class="section-title">四大創客設備</h2>
-        <p class="section-desc">每台機器都有不同的創作魔法，搭配安全守則就能安心實作。</p>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">四大創客設備</h2>
+            <p class="section-desc">搭配操作教學與安全守則，安心把創意實體化。</p>
+          </div>
+        </div>
 
         <div class="grid-2">
           <article class="card">
-            <div class="card-icon">⚡</div>
-            <span class="card-tag">減法製造｜切割 × 雕刻</span>
+            <span class="icon-box is-maker" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <span class="card-meta">減法製造 · 切割 × 雕刻</span>
             <h3>xTool M2 雷射雕刻機</h3>
             <p>用精準雷射光束在木板或壓克力上刻出圖案與輪廓，適合製作鑰匙圈、名牌與卡榫結構。</p>
-            <div style="margin-top: 16px;">
-              <a href="https://zdtkes.github.io/xtoolm2/" target="_blank" rel="noopener noreferrer" class="btn btn-maker">查看操作教學 ↗</a>
+            <div class="card-footer">
+              <a href="https://zdtkes.github.io/xtoolm2/" target="_blank" rel="noopener noreferrer" class="btn btn-maker">
+                查看操作教學
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="card">
-            <div class="card-icon">🧊</div>
-            <span class="card-tag">加法製造｜立體堆疊</span>
+            <span class="icon-box is-maker" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m21 16-9 5-9-5"/><path d="m21 8-9 5-9-5"/><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="M3 8v8"/><path d="M21 8v8"/><path d="M12 13v8"/></svg>
+            </span>
+            <span class="card-meta">加法製造 · 立體堆疊</span>
             <h3>A2LC 3D 列印機</h3>
             <p>搭配 Tinkercad 建立立體模型，一層一層列印出專屬吊飾、公仔或專題機構零件。</p>
-            <div style="margin-top: 16px;">
-              <a href="https://zdtkes.github.io/a2l/" target="_blank" rel="noopener noreferrer" class="btn btn-maker">查看操作教學 ↗</a>
+            <div class="card-footer">
+              <a href="https://zdtkes.github.io/a2l/" target="_blank" rel="noopener noreferrer" class="btn btn-maker">
+                查看操作教學
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="card">
-            <div class="card-icon">👕</div>
-            <span class="card-tag">高溫壓印｜文創布品</span>
+            <span class="icon-box is-maker" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+            </span>
+            <span class="card-meta">高溫壓印 · 文創布品</span>
             <h3>熱轉印機</h3>
             <p>將自己繪製的插畫與班級圖案轉印到帆布袋、杯墊或紀念小物上，打造獨一無二的作品。</p>
           </article>
 
           <article class="card">
-            <div class="card-icon">📛</div>
-            <span class="card-tag">快速手作｜人人都是設計師</span>
+            <span class="icon-box is-maker" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span class="card-meta">快速手作 · 專屬胸章</span>
             <h3>徽章機</h3>
             <p>手繪或電腦排版設計圓形圖案，透過壓製模具快速完成亮晶晶的專屬胸章。</p>
           </article>
@@ -87,10 +114,15 @@
 
     <section class="section">
       <div class="container">
-        <h2 class="section-title">設計工具與安全提醒</h2>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">設計工具與安全提醒</h2>
+          </div>
+        </div>
+
         <div class="grid-2">
           <div class="card">
-            <h3>🛡️ 創客安全三原則</h3>
+            <h3>創客安全三原則</h3>
             <ul class="simple-list">
               <li>雷雕機運作時不強行開蓋，並確認排煙設備正常。</li>
               <li>不切割 PVC 等含氯塑膠，僅使用教室指定材料。</li>
@@ -99,22 +131,26 @@
           </div>
 
           <a href="https://www.tinkercad.com/" target="_blank" rel="noopener noreferrer" class="link-item">
-            <div>
-              <strong>📐 Tinkercad 雲端 3D 建模</strong>
-              <small>免費網頁版設計工具｜支援 3D 列印與雷雕 SVG 匯出（注意單位為 mm）</small>
-            </div>
-            <span class="link-arrow">↗</span>
+            <span class="link-item-main">
+              <span class="link-item-icon" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </span>
+              <span>
+                <strong>Tinkercad 雲端 3D 建模</strong>
+                <small>免費網頁版設計工具｜支援 3D 列印與雷雕 SVG 匯出（單位 mm）</small>
+              </span>
+            </span>
+            <svg class="icon icon-sm link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
           </a>
         </div>
       </div>
     </section>
-
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="container footer-inner">
       <p><strong>科技創客探險基地</strong> — 創客教室分頁</p>
-      <p><a href="index.html">← 返回首頁</a></p>
+      <a href="index.html">← 返回首頁</a>
     </div>
   </footer>
 </body>

@@ -7,14 +7,16 @@
   <meta name="description" content="課程二：積木程式 — Scratch 創意動畫遊戲、QUNO 軟硬體互動與廣達游智盃競賽。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <span class="brand-badge" aria-hidden="true">🚀</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        </span>
         <span class="brand-text">
           <strong>科技創客探險基地</strong>
           <small>國小 4–6 年級科技課程</small>
@@ -22,11 +24,11 @@
       </a>
 
       <nav class="main-nav" aria-label="主導覽">
-        <a href="index.html" class="nav-link">🏠 首頁</a>
-        <a href="ct.html" class="nav-link nav-ct">🧠 運算思維</a>
-        <a href="coding.html" class="nav-link nav-coding active">🧩 積木程式</a>
-        <a href="maker.html" class="nav-link nav-maker">🛠️ 創客教室</a>
-        <a href="drone.html" class="nav-link nav-drone">🛸 無人機足球</a>
+        <a href="index.html" class="nav-link">首頁</a>
+        <a href="ct.html" class="nav-link nav-ct">運算思維</a>
+        <a href="coding.html" class="nav-link nav-coding active">積木程式</a>
+        <a href="maker.html" class="nav-link nav-maker">創客教室</a>
+        <a href="drone.html" class="nav-link nav-drone">無人機足球</a>
       </nav>
     </div>
   </header>
@@ -34,22 +36,35 @@
   <main>
     <section class="page-hero hero-coding">
       <div class="container">
-        <span class="pill-tag">課程二｜程式魔法學院</span>
-        <h1>🧩 積木程式：Scratch × QUNO 創意動起來</h1>
-        <p>
-          把程式碼變成彩色拼圖！先用 Scratch 創作動畫和遊戲，再搭配 QUNO 開發板控制真實世界的燈光、感測器與馬達。
-        </p>
+        <div class="page-hero-inner">
+          <div class="page-hero-head">
+            <span class="icon-box is-coding" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+            </span>
+            <span class="page-hero-label">課程 02 · 程式魔法學院</span>
+          </div>
+          <h1>積木程式：Scratch × QUNO 創意動起來</h1>
+          <p>
+            把程式碼變成彩色拼圖！先用 Scratch 創作動畫與遊戲，再搭配 QUNO 開發板控制真實世界的燈光、感測器與馬達。
+          </p>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <h2 class="section-title">三大學習主題</h2>
-        <p class="section-desc">從螢幕內的數位創作延伸到軟硬體互動與全國競賽舞台。</p>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">三大學習主題</h2>
+            <p class="section-desc">從螢幕內的數位創作延伸到軟硬體互動與全國競賽舞台。</p>
+          </div>
+        </div>
 
         <div class="grid-3">
           <article class="card">
-            <div class="card-icon">🐱</div>
+            <span class="icon-box is-coding" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 9h.01"/><path d="M15 9h.01"/><path d="M9 15c.8.8 1.9 1.2 3 1.2s2.2-.4 3-1.2"/></svg>
+            </span>
             <h3>Scratch 創意動畫遊戲</h3>
             <p>用彩色積木組合「移動」、「條件判斷」與「迴圈」，打造故事與互動遊戲。</p>
             <ul class="simple-list">
@@ -60,7 +75,9 @@
           </article>
 
           <article class="card">
-            <div class="card-icon">🤖</div>
+            <span class="icon-box is-coding" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+            </span>
             <h3>QUNO 軟硬體互動</h3>
             <p>透過廣達《游於智》QUNO 開發板，讓積木程式控制真實電子零件。</p>
             <ul class="simple-list">
@@ -71,7 +88,9 @@
           </article>
 
           <article class="card">
-            <div class="card-icon">🌊</div>
+            <span class="icon-box is-coding" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </span>
             <h3>廣達游智盃競賽</h3>
             <p>專為國小 4–6 年級設計的全國性程式競賽，兩人一組發揮團隊創意。</p>
             <ul class="simple-list">
@@ -86,59 +105,87 @@
 
     <section class="section">
       <div class="container">
-        <h2 class="section-title">課程示範與學習資源</h2>
-        <p class="section-desc">課堂常用的示範網站與自學平台。</p>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">課程示範與學習資源</h2>
+            <p class="section-desc">課堂常用的示範網站、自學平台與學生作品存放區。</p>
+          </div>
+        </div>
 
         <div class="link-grid">
           <a href="https://scratch.mit.edu/" target="_blank" rel="noopener noreferrer" class="link-item">
-            <div>
-              <strong>🐱 Scratch 3.0 官方網站</strong>
-              <small>免費線上編輯器與全球作品分享社群</small>
-            </div>
-            <span class="link-arrow">↗</span>
+            <span class="link-item-main">
+              <span class="link-item-icon" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              </span>
+              <span>
+                <strong>Scratch 3.0 官方網站</strong>
+                <small>免費線上編輯器與全球作品分享社群</small>
+              </span>
+            </span>
+            <svg class="icon icon-sm link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
           </a>
 
           <a href="https://sites.google.com/tkes.chc.edu.tw/scratch/full-page-embed" target="_blank" rel="noopener noreferrer" class="link-item">
-            <div>
-              <strong>📺 廣達游於智 Scratch 示範網站</strong>
-              <small>課堂示範範例與實作參考</small>
-            </div>
-            <span class="link-arrow">↗</span>
+            <span class="link-item-main">
+              <span class="link-item-icon" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+              </span>
+              <span>
+                <strong>廣達游於智 Scratch 示範網站</strong>
+                <small>課堂示範範例與實作參考</small>
+              </span>
+            </span>
+            <svg class="icon icon-sm link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
           </a>
 
           <a href="https://sites.google.com/view/scminicourse/IE" target="_blank" rel="noopener noreferrer" class="link-item">
-            <div>
-              <strong>📚 積木程式微課程 (SC Mini Course)</strong>
-              <small>循序漸進的單元練習與任務說明</small>
-            </div>
-            <span class="link-arrow">↗</span>
+            <span class="link-item-main">
+              <span class="link-item-icon" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </span>
+              <span>
+                <strong>積木程式微課程 (SC Mini Course)</strong>
+                <small>循序漸進的單元練習與任務說明</small>
+              </span>
+            </span>
+            <svg class="icon icon-sm link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
           </a>
 
           <a href="https://www.junyiacademy.org/" target="_blank" rel="noopener noreferrer" class="link-item">
-            <div>
-              <strong>🎓 均一教育平台（Scratch 專區）</strong>
-              <small>免費中文教學影片與單元練習</small>
-            </div>
-            <span class="link-arrow">↗</span>
+            <span class="link-item-main">
+              <span class="link-item-icon" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </span>
+              <span>
+                <strong>均一教育平台（Scratch 專區）</strong>
+                <small>免費中文教學影片與單元練習</small>
+              </span>
+            </span>
+            <svg class="icon icon-sm link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
           </a>
 
           <a href="https://drive.google.com/drive/folders/1FQ267yAxNMpQIUtWGzPEmLdv-T9glocq?usp=sharing" target="_blank" rel="noopener noreferrer" class="link-item">
-            <div>
-              <strong>📁 Scratch 學生作品存放展示區</strong>
-              <small>Google Drive 學生作品彙整與展示資料夾</small>
-            </div>
-            <span class="link-arrow">↗</span>
+            <span class="link-item-main">
+              <span class="link-item-icon" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+              </span>
+              <span>
+                <strong>Scratch 學生作品存放展示區</strong>
+                <small>Google Drive 學生作品彙整與展示資料夾</small>
+              </span>
+            </span>
+            <svg class="icon icon-sm link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
           </a>
         </div>
       </div>
     </section>
-
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="container footer-inner">
       <p><strong>科技創客探險基地</strong> — 積木程式分頁</p>
-      <p><a href="index.html">← 返回首頁</a></p>
+      <a href="index.html">← 返回首頁</a>
     </div>
   </footer>
 </body>
